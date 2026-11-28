@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.30"
+APP_VERSION = "2.1.31"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -116,6 +116,45 @@ def downloads_dir() -> Path:
     path = receive_io_root(active_receive_dir())
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def build_receiver_inventory(root: Path) -> dict:
+    """Read-only snapshot of actual receive-folder metadata. Never follow links."""
+    entries, folders, errors = [], [], []
+    def is_link(info):
+        return stat.S_ISLNK(info.st_mode) or bool(getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+    stack = [root]
+    while stack:
+        directory = stack.pop()
+        try:
+            with os.scandir(directory) as children:
+                for child in children:
+                    path = Path(child.path)
+                    relative = path.relative_to(root).as_posix()
+                    try:
+                        info = child.stat(follow_symlinks=False)
+                        if is_link(info):
+                            errors.append({"path": relative, "reason": "link_or_reparse_point_skipped"})
+                        elif stat.S_ISDIR(info.st_mode):
+                            folders.append(relative)
+                            stack.append(path)
+                        elif stat.S_ISREG(info.st_mode):
+                            entries.append({"path": relative, "bytes": info.st_size,
+                                            "modified_ns": info.st_mtime_ns,
+                                            "possible_partial": path.name.endswith(".svln.part")})
+                        else:
+                            errors.append({"path": relative, "reason": "non_regular_file_skipped"})
+                    except OSError as exc:
+                        errors.append({"path": relative, "reason": str(exc)})
+        except OSError as exc:
+            errors.append({"path": directory.relative_to(root).as_posix(), "reason": str(exc)})
+    entries.sort(key=lambda x: x["path"])
+    folders.sort()
+    return {"schema": "svln-inventory-1", "side": "receiver", "version": APP_VERSION,
+            "generated_at_unix": time.time(), "scope": "Actual receive-folder contents at scan time; may include pre-existing files",
+            "root": str(root), "count": len(entries), "total_bytes": sum(x["bytes"] for x in entries),
+            "possible_partial_bytes": sum(x["bytes"] for x in entries if x["possible_partial"]),
+            "files": entries, "directories": folders, "scan_errors": errors}
 
 
 def checked_receive_path(root: Path, target: Path) -> Path:
@@ -934,6 +973,7 @@ class DesktopApp:
         ttk.Label(receive_bar, text="مجلد الاستقبال", style="Title.TLabel").pack(side="left", padx=(0, 8))
         ttk.Button(receive_bar, text="تغيير المجلد", command=self._choose_receive_dir, style="Soft.TButton").pack(side="right")
         ttk.Button(receive_bar, text="فتح المجلد", command=self._open_receive_dir, style="Soft.TButton").pack(side="right", padx=6)
+        ttk.Button(receive_bar, text="تقرير المستلم", command=self._export_receiver_inventory, style="Soft.TButton").pack(side="right", padx=6)
         self.receive_path_var = tk.StringVar(value=str(active_receive_dir()))
         ttk.Entry(receive_bar, textvariable=self.receive_path_var, state="readonly").pack(side="left", fill="x", expand=True)
 
@@ -1049,6 +1089,34 @@ class DesktopApp:
         image = qrcode.make(url).resize((118, 118))
         self.qr_photo = ImageTk.PhotoImage(image)
         self.qr_label.configure(image=self.qr_photo, width=118, height=118)
+
+    def _export_receiver_inventory(self) -> None:
+        destination = filedialog.asksaveasfilename(parent=self.root, title="حفظ تقرير الملفات المستلمة",
+            initialdir=str(Path.home() / "Downloads"), initialfile="SVLN-Windows.json", defaultextension=".json",
+            filetypes=[("JSON", "*.json")])
+        if not destination:
+            return
+        root = downloads_dir()
+        try:
+            output = receive_io_root(Path(destination))
+            output.resolve().relative_to(root.resolve())
+        except ValueError:
+            pass
+        except OSError as exc:
+            messagebox.showerror(DISPLAY_NAME, str(exc))
+            return
+        else:
+            messagebox.showwarning(DISPLAY_NAME, "احفظ التقرير خارج مجلد الاستقبال حتى لا يُحسب ضمن الملفات.")
+            return
+        def work():
+            try:
+                report = build_receiver_inventory(root)
+                with output.open("w", encoding="utf-8") as stream:
+                    json.dump(report, stream, ensure_ascii=True, indent=2)
+                self.events.put(("log", f"تم حفظ تقرير المستلم: {destination} — {report['count']} ملف"))
+            except Exception as exc:
+                self.events.put(("log", f"تعذر حفظ تقرير المستلم: {exc}"))
+        self.executor.submit(work)
 
     def _open_web_app(self) -> None:
         webbrowser.open(f"http://{local_ip()}:{PORT}/?v={APP_VERSION}")

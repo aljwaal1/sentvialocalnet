@@ -7,6 +7,10 @@ const groupStart=js.indexOf('function relPath('),groupEnd=js.indexOf('function a
 const groupCtx={};vm.createContext(groupCtx);vm.runInContext(js.slice(groupStart,groupEnd),groupCtx);
 const selections=[{name:'a.pdf',webkitRelativePath:'Downloads/Books/a.pdf',size:12},{name:'a.pdf',webkitRelativePath:'Documents/a.pdf',size:20},{name:'b.png',webkitRelativePath:'Downloads/b.png',size:8}];
 assert(groupCtx.findSelectionConflict(selections)===null);assert(groupCtx.findSelectionConflict([selections[0],{name:'A.PDF',webkitRelativePath:'downloads/books/A.PDF'}]));assert(groupCtx.folderPathsAvailable(selections));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',size:12}]));assert(!groupCtx.folderPathsAvailable([]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/../a.pdf'}]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/b.pdf'}]));assert.equal(JSON.stringify(groupCtx.folderGroups(selections)),JSON.stringify([{name:'Downloads',count:2,size:20},{name:'Documents',count:1,size:20}]));
+const inventoryCtx={relPath:groupCtx.relPath,Date};
+vm.createContext(inventoryCtx);vm.runInContext(js.slice(js.indexOf('function buildSenderInventory('),js.indexOf('function downloadSenderInventory(')),inventoryCtx);
+const inv=inventoryCtx.buildSenderInventory(selections,{files:[{status:'completed_acknowledged'}]});
+assert.equal(inv.count,3);assert.equal(inv.total_bytes,40);assert.equal(inv.files[0].path,'Downloads/Books/a.pdf');assert.equal(inv.last_transfer.files[0].status,'completed_acknowledged');
 const block=js.slice(js.indexOf('function readChunkBuffer('),js.indexOf('async function sendFiles('));
 let uploaded=[],state={offset:0,completed:false},progress=[],failNext=false;
 class MockXHR {

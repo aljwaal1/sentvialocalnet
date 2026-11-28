@@ -157,6 +157,21 @@ with tempfile.TemporaryDirectory() as directory:
         thread.join(timeout=5)
 print('HTTP RESUME AND CONFLICT TESTS OK')
 
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    (root / "مجلد").mkdir()
+    (root / "مجلد" / "a.pdf").write_bytes(b"abc")
+    (root / "empty").mkdir()
+    (root / "empty.txt").touch()
+    (root / "large.svln.part").write_bytes(b"1234")
+    report = module.build_receiver_inventory(module.receive_io_root(root))
+    assert report["count"] == 3 and report["total_bytes"] == 7
+    assert report["possible_partial_bytes"] == 4
+    assert "empty" in report["directories"]
+    assert {x["path"]:x["bytes"] for x in report["files"]}["مجلد/a.pdf"] == 3
+    assert report["scan_errors"] == []
+print("RECEIVER INVENTORY TESTS OK")
+
 
 # Receive folder preference must persist without changing the active transfer root.
 with tempfile.TemporaryDirectory() as folder:
