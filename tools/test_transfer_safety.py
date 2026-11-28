@@ -115,6 +115,18 @@ with tempfile.TemporaryDirectory() as directory:
         assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409
         assert upload('test%20.bin', 10, 3, b'defghij')[1]['completed']
         assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
+        (root / "partial.svln.part").write_bytes(b"abc")
+        comparison = [{"name": n, "path": p, "bytes": z} for n,p,z in [
+            ("test%20.bin","test%20.bin",10), ("test%20.bin","test%20.bin",11),
+            ("new.pdf","new.pdf",7), ("partial","partial",9), ("bad","../bad",1),
+            ("thumb.png?123","cache/https:/thumb.png?123",3)]]
+        result = req("POST","/api/compare-selection",module.json.dumps({"files":comparison}).encode(),{"Content-Type":"application/json"})
+        assert result[0] == 200
+        assert [x["status"] for x in result[1]["results"]] == ["existing_unverified","conflict","missing","partial","error","missing"], result
+        assert result[1]["results"][3]["stored_bytes"] == 3
+        assert result[1]["results"][5]["saved_path"] == "cache/https：/thumb.png？123"
+        assert (root / "partial.svln.part").read_bytes() == b"abc"
+        assert not (root / "new.pdf").exists()
         assert status('test%20.bin', 10)['completed']
         assert upload('test%20.bin', 10, 0, b'XXXXXXXXXX')[1]['skipped']
         assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'

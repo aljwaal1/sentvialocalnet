@@ -4,7 +4,7 @@
   "description": "إرسال واستقبال الملفات داخل الشبكة المحلية",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "/?v=2.1.31",
+  "start_url": "/?v=2.1.32",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f4f6fc",

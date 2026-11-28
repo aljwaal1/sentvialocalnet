@@ -11,6 +11,9 @@ const inventoryCtx={relPath:groupCtx.relPath,Date};
 vm.createContext(inventoryCtx);vm.runInContext(js.slice(js.indexOf('function buildSenderInventory('),js.indexOf('function downloadSenderInventory(')),inventoryCtx);
 const inv=inventoryCtx.buildSenderInventory(selections,{files:[{status:'completed_acknowledged'}]});
 assert.equal(inv.count,3);assert.equal(inv.total_bytes,40);assert.equal(inv.files[0].path,'Downloads/Books/a.pdf');assert.equal(inv.last_transfer.files[0].status,'completed_acknowledged');
+const planCtx={};vm.createContext(planCtx);vm.runInContext(js.slice(js.indexOf('function missingSelectionPlan('),js.indexOf('async function sendMissingOnly(')),planCtx);
+const plan=planCtx.missingSelectionPlan([{key:'a',status:'missing'},{key:'b',status:'existing_unverified'},{key:'c',status:'partial'},{key:'a',status:'missing'},{key:'d',status:'conflict'},{key:'e',status:'missing'},{key:'e/f',status:'missing'},{key:'g',status:'missing'}]);
+assert.equal(JSON.stringify(plan),JSON.stringify({missing:[7],partial:[2],existing:[1],blocked:[0,3,4,5,6]}));
 const block=js.slice(js.indexOf('function readChunkBuffer('),js.indexOf('async function sendFiles('));
 let uploaded=[],state={offset:0,completed:false},progress=[],failNext=false;
 class MockXHR {

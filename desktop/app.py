@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.31"
+APP_VERSION = "2.1.32"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -654,6 +654,9 @@ class TransferHandler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path in ("/api/register", "/api/heartbeat"):
             self._handle_registration()
+        elif parsed.path == "/api/compare-selection":
+            self.connection.settimeout(30)
+            self._compare_selection()
         elif parsed.path == "/upload":
             token = urllib.parse.parse_qs(parsed.query).get("trace", [""])[0]
             self._trace_token = token if len(token) == 32 and all(c in "0123456789abcdef" for c in token) else ""
@@ -694,6 +697,51 @@ class TransferHandler(BaseHTTPRequestHandler):
         filename = safe_filename(filename)
         target = base_dir / filename
         return checked_receive_path(downloads_dir(), target), filename
+
+    def _compare_selection(self) -> None:
+        # Read metadata only. Resolve exactly as the upload handler does.
+        payload = self._read_json()
+        rows = payload.get("files") if isinstance(payload, dict) else None
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 100:
+            self._json({"ok": False, "error": "INVALID_BATCH"}, 400)
+            return
+        root = downloads_dir()
+        results = []
+        for row in rows:
+            result = {"status": "error"}
+            try:
+                if not isinstance(row, dict):
+                    raise ValueError("Invalid entry")
+                name, relative, size = row.get("name"), row.get("path"), row.get("bytes")
+                if not isinstance(name, str) or not isinstance(relative, str) or type(size) is not int or size < 0:
+                    raise ValueError("Invalid entry")
+                target, _ = self._resolve_receive_target(name, relative)
+                result["saved_path"] = target.relative_to(root).as_posix()
+                result["key"] = result["saved_path"].casefold()
+                part = checked_receive_path(root, target.with_name(target.name + ".svln.part"))
+                with receive_lock(target):
+                    def stat_or_none(p):
+                        try:
+                            return p.stat()
+                        except FileNotFoundError:
+                            return None
+                    final = stat_or_none(target)
+                    partial = stat_or_none(part)
+                    if target.name.casefold().endswith(".svln.part"):
+                        result["status"] = "conflict"
+                    elif final is not None:
+                        result["stored_bytes"] = final.st_size
+                        result["status"] = "existing_unverified" if stat.S_ISREG(final.st_mode) and final.st_size == size else "conflict"
+                    elif partial is not None:
+                        result["stored_bytes"] = partial.st_size
+                        result["status"] = "partial" if stat.S_ISREG(partial.st_mode) and partial.st_size <= size else "conflict"
+                    else:
+                        result["status"] = "missing"
+            except (OSError, ValueError, TypeError) as exc:
+                result["status"] = "error"
+                result["error"] = str(exc)
+            results.append(result)
+        self._json({"ok": True, "results": results})
 
     def _handle_resume_status(self, query: Dict[str, List[str]]) -> None:
         try:
