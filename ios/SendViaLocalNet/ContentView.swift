@@ -21,9 +21,12 @@ struct ContentView: View {
             .navigationTitle("نقل محلي Pro")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Text("v2.1.18")
-                        .font(.caption.bold())
-                        .foregroundColor(.secondary)
+                    Text("v2.1.19")
+                        .font(.subheadline.bold())
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color.blue.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button { service.discover() } label: { Image(systemName: "arrow.clockwise") }

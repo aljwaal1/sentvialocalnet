@@ -32,7 +32,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.18"
+APP_VERSION = "2.1.19"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -725,7 +725,7 @@ class DesktopApp:
         self.web_selected: Set[str] = set()
         self.qr_photo = None
 
-        self.root.title(DISPLAY_NAME)
+        self.root.title(f"{DISPLAY_NAME} — v{APP_VERSION}")
         self.root.geometry("1180x760")
         self.root.minsize(930, 650)
         self.root.configure(bg="#F4F6FC")
@@ -766,7 +766,7 @@ class DesktopApp:
         title_row = tk.Frame(left, bg="#4338CA")
         title_row.pack(fill="x")
         ttk.Label(title_row, text="نقل محلي Pro", style="Hero.TLabel").pack(side="left", anchor="w")
-        tk.Label(title_row, text=f"v{APP_VERSION}", bg="#4338CA", fg="#E0E7FF", font=("Segoe UI", 10, "bold")).pack(side="right")
+        tk.Label(title_row, text=f"v{APP_VERSION}", bg="#FFFFFF", fg="#3730A3", padx=12, pady=5, font=("Segoe UI", 14, "bold")).pack(side="right")
         ttk.Label(left, text="إرسال واستقبال بين Windows وAndroid وiPhone داخل الشبكة المحلية", style="HeroSub.TLabel").pack(anchor="w", pady=(3, 10))
         self.url_var = tk.StringVar(value="جاري تشغيل الاستقبال...")
         tk.Label(left, textvariable=self.url_var, bg="#4338CA", fg="white", font=("Segoe UI", 11, "bold")).pack(anchor="w")
