@@ -102,3 +102,23 @@ with tempfile.TemporaryDirectory() as directory:
         server.server_close()
         thread.join(timeout=5)
 print('HTTP RESUME AND CONFLICT TESTS OK')
+
+
+# Receive folder preference must persist without changing the active transfer root.
+with tempfile.TemporaryDirectory() as folder:
+    base = Path(folder)
+    settings = base / "settings"
+    settings.mkdir()
+    old = base / "old"
+    new = base / "new"
+    old.mkdir()
+    new.mkdir()
+    module.app_data_dir = lambda: settings
+    module._ACTIVE_RECEIVE_DIR = old
+    module.save_receive_dir(new)
+    assert module.configured_receive_dir() == new.resolve()
+    assert module.active_receive_dir() == old
+    module._ACTIVE_RECEIVE_DIR = None
+    assert module.active_receive_dir() == new.resolve()
+    assert not list(new.iterdir()), "Write probe must be cleaned up"
+print("RECEIVE FOLDER SETTINGS TESTS OK")

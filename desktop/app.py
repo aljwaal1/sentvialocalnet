@@ -32,7 +32,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.20"
+APP_VERSION = "2.1.21"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -57,8 +57,49 @@ def app_data_dir() -> Path:
     return path
 
 
+_ACTIVE_RECEIVE_DIR: Optional[Path] = None
+
+
+def receive_dir_setting() -> Path:
+    return app_data_dir() / "receive-folder.json"
+
+
+def configured_receive_dir() -> Path:
+    default = Path.home() / "Downloads" / APP_NAME
+    setting = receive_dir_setting()
+    if not setting.exists():
+        return default
+    value = json.loads(setting.read_text(encoding="utf-8"))["path"]
+    path = Path(value)
+    if not path.is_absolute():
+        raise ValueError("Invalid receive directory")
+    return path
+
+
+def save_receive_dir(path: Path) -> None:
+    path = path.resolve(strict=True)
+    if not path.is_dir():
+        raise ValueError("Select an existing folder")
+    # Check write access before persisting; do not modify existing user files.
+    probe = path / (".svln-write-test-" + uuid.uuid4().hex)
+    with probe.open("xb"):
+        pass
+    probe.unlink()
+    setting = receive_dir_setting()
+    temp = setting.with_name(setting.name + "." + uuid.uuid4().hex + ".tmp")
+    try:
+        temp.write_text(json.dumps({"path": str(path)}, ensure_ascii=False), encoding="utf-8")
+        temp.replace(setting)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def active_receive_dir() -> Path:
+    return _ACTIVE_RECEIVE_DIR if _ACTIVE_RECEIVE_DIR is not None else configured_receive_dir()
+
+
 def downloads_dir() -> Path:
-    path = Path.home() / "Downloads" / APP_NAME
+    path = active_receive_dir()
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -710,7 +751,13 @@ class TransferServer(ThreadingHTTPServer):
 
 class DesktopApp:
     def __init__(self, root: tk.Tk) -> None:
+        global _ACTIVE_RECEIVE_DIR
         self.root = root
+        try:
+            _ACTIVE_RECEIVE_DIR = configured_receive_dir()
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            _ACTIVE_RECEIVE_DIR = Path.home() / "Downloads" / APP_NAME
+            messagebox.showwarning("مجلد الاستقبال", f"تعذر قراءة إعداد المجلد؛ سيتم استخدام المجلد الافتراضي.\n{exc}", parent=root)
         self.store = PersistentStore()
         self.events: "queue.Queue[Tuple[str, Any]]" = queue.Queue()
         self.state = HubState(self.store, self.events)
@@ -777,6 +824,14 @@ class DesktopApp:
         self.qr_label.pack()
         ttk.Button(right, text="فتح نسخة الهاتف", command=self._open_web_app, style="Soft.TButton").pack(fill="x", pady=(8, 0))
 
+        receive_bar = ttk.Frame(container, style="Card.TFrame", padding=8)
+        receive_bar.pack(fill="x", pady=(0, 10))
+        ttk.Label(receive_bar, text="مجلد الاستقبال", style="Title.TLabel").pack(side="left", padx=(0, 8))
+        ttk.Button(receive_bar, text="تغيير المجلد", command=self._choose_receive_dir, style="Soft.TButton").pack(side="right")
+        ttk.Button(receive_bar, text="فتح المجلد", command=self._open_receive_dir, style="Soft.TButton").pack(side="right", padx=6)
+        self.receive_path_var = tk.StringVar(value=str(active_receive_dir()))
+        ttk.Entry(receive_bar, textvariable=self.receive_path_var, state="readonly").pack(side="left", fill="x", expand=True)
+
         body = ttk.Panedwindow(container, orient="horizontal")
         body.pack(fill="both", expand=True)
         left_panel = ttk.Frame(body, style="Card.TFrame", padding=16)
@@ -842,6 +897,31 @@ class DesktopApp:
         ttk.Label(right_panel, text="سجل النشاط", style="Title.TLabel").pack(anchor="w", pady=(4, 6))
         self.log_text = tk.Text(right_panel, height=12, font=("Segoe UI", 9), bg="#F8FAFC", fg="#344054", bd=0, padx=10, pady=10, state="disabled")
         self.log_text.pack(fill="both", expand=True)
+
+    def _choose_receive_dir(self) -> None:
+        selected = filedialog.askdirectory(parent=self.root, title="اختر مجلدًا مخصصًا لاستقبال الملفات", initialdir=str(active_receive_dir()) if active_receive_dir().is_dir() else str(Path.home()), mustexist=True)
+        if not selected:
+            return
+        try:
+            path = Path(selected).resolve(strict=True)
+            if path == Path(path.anchor) or path == Path.home().resolve():
+                messagebox.showwarning("مجلد الاستقبال", "اختر مجلدًا مخصصًا للملفات، وليس جذر القرص أو مجلد المستخدم بالكامل.", parent=self.root)
+                return
+            save_receive_dir(path)
+            messagebox.showinfo("مجلد الاستقبال", f"تم حفظ المجلد الجديد:\n{path}\n\nسيتم استخدامه بعد إغلاق البرنامج وإعادة فتحه. لا تغلق البرنامج أثناء نقل الملفات.", parent=self.root)
+            self.status_var.set("تم حفظ مجلد الاستقبال الجديد — أعد تشغيل البرنامج بعد انتهاء النقل.")
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("مجلد الاستقبال", f"تعذر حفظ المجلد: {exc}", parent=self.root)
+
+    def _open_receive_dir(self) -> None:
+        try:
+            path = downloads_dir()
+            if os.name == "nt":
+                os.startfile(str(path))
+            else:
+                webbrowser.open(path.as_uri())
+        except (OSError, ValueError) as exc:
+            messagebox.showerror("مجلد الاستقبال", f"تعذر فتح المجلد: {exc}", parent=self.root)
 
     def _start_server(self) -> None:
         try:
