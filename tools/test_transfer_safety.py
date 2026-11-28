@@ -48,6 +48,9 @@ assert "~" in a
 long_name_2 = "x" * 259 + "y.txt"
 assert safe_filename(long_name_2) != a
 
+assert safe_filename("COM¹.txt") == "_COM¹.txt"
+assert module.utf16_units(safe_filename("😀" * 150 + ".pdf")) <= 180
+assert safe_filename("😀" * 150 + ".pdf").endswith(".pdf")
 print("TRANSFER SAFETY TESTS OK")
 
 
@@ -90,6 +93,18 @@ with tempfile.TemporaryDirectory() as directory:
         assert reply[0] == 200
         trace_state = req('GET', '/api/upload-state?id=' + trace)[1]
         assert trace_state['phase'] == 'response' and trace_state['response']['received'] == 3
+        # Exercise actual Windows extended path handling, with a path >260 units.
+        old_downloads = module.downloads_dir
+        long_root = module.receive_io_root(root)
+        module.downloads_dir = lambda: long_root
+        try:
+            nested = '/'.join(['مجلد' + str(i) + '-' + 'a' * 65 for i in range(5)] + ['document.pdf'])
+            assert len(str(long_root / nested)) > 260
+            reply = req('POST', '/upload', b'long-path', {'X-File-Name': 'document.pdf', 'X-Relative-Path': quote(nested), 'X-File-Size': '9'})
+            assert reply[0] == 200 and reply[1]['completed'], reply
+            assert (long_root / nested).read_bytes() == b'long-path'
+        finally:
+            module.downloads_dir = old_downloads
         assert upload('test%20.bin', 10, 0, b'abc')[1]['received'] == 3
         assert status('test%20.bin', 10)['offset'] == 3
         assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409

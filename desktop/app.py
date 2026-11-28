@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.28"
+APP_VERSION = "2.1.29"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -99,8 +99,21 @@ def active_receive_dir() -> Path:
     return _ACTIVE_RECEIVE_DIR if _ACTIVE_RECEIVE_DIR is not None else configured_receive_dir()
 
 
+def receive_io_root(path: Path) -> Path:
+    # Explicit Win32 extended-length path syntax avoids relying on a global
+    # registry change or the executable's longPathAware manifest.
+    if os.name != "nt":
+        return path
+    absolute = os.path.abspath(str(path))
+    if absolute.startswith("\\\\?\\"):
+        return Path(absolute)
+    if absolute.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + absolute[2:])
+    return Path("\\\\?\\" + absolute)
+
+
 def downloads_dir() -> Path:
-    path = active_receive_dir()
+    path = receive_io_root(active_receive_dir())
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -137,6 +150,7 @@ WINDOWS_RESERVED_NAMES = {
     "CON", "PRN", "AUX", "NUL",
     *(f"COM{i}" for i in range(1, 10)),
     *(f"LPT{i}" for i in range(1, 10)),
+    *(f"{prefix}{i}" for prefix in ("COM", "LPT") for i in "¹²³"),
 }
 WINDOWS_MAX_COMPONENT = 180
 
@@ -152,6 +166,23 @@ WINDOWS_CHAR_REPLACEMENTS = {
     ">": "＞",
     "|": "｜",
 }
+
+
+def utf16_units(value: str) -> int:
+    return len(value.encode("utf-16-le", "surrogatepass")) // 2
+
+
+def trim_utf16(value: str, limit: int) -> str:
+    # Avoid splitting supplementary Unicode characters into invalid surrogates.
+    result = []
+    used = 0
+    for char in value:
+        units = utf16_units(char)
+        if used + units > limit:
+            break
+        result.append(char)
+        used += units
+    return "".join(result)
 
 
 def safe_filename(name: str) -> str:
@@ -172,7 +203,7 @@ def safe_filename(name: str) -> str:
         not any(ch in WINDOWS_INVALID_CHARS or ord(ch) < 32 for ch in value)
         and not value.endswith((" ", "."))
         and stem not in WINDOWS_RESERVED_NAMES
-        and len(value) <= WINDOWS_MAX_COMPONENT
+        and utf16_units(value) <= WINDOWS_MAX_COMPONENT
     ):
         return value
 
@@ -198,17 +229,17 @@ def safe_filename(name: str) -> str:
     # Only overlong/problematic names are changed. Preserve the extension and add
     # a deterministic short hash so two long names do not collapse to one file.
     max_component = WINDOWS_MAX_COMPONENT
-    if len(repaired) > max_component:
+    if utf16_units(repaired) > max_component:
         digest = hashlib.sha1(value.encode("utf-8", "surrogatepass")).hexdigest()[:8]
         suffix = "~" + digest
         dot = repaired.rfind(".")
         if 0 < dot and len(repaired) - dot <= 20:
             ext = repaired[dot:]
-            keep = max_component - len(suffix) - len(ext)
-            repaired = repaired[:max(1, keep)] + suffix + ext
+            keep = max_component - len(suffix) - utf16_units(ext)
+            repaired = trim_utf16(repaired, max(1, keep)) + suffix + ext
         else:
             keep = max_component - len(suffix)
-            repaired = repaired[:max(1, keep)] + suffix
+            repaired = trim_utf16(repaired, max(1, keep)) + suffix
 
     return repaired
 
@@ -986,7 +1017,8 @@ class DesktopApp:
 
     def _open_receive_dir(self) -> None:
         try:
-            path = downloads_dir()
+            path = active_receive_dir()
+            receive_io_root(path).mkdir(parents=True, exist_ok=True)
             if os.name == "nt":
                 os.startfile(str(path))
             else:
