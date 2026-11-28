@@ -85,6 +85,11 @@ with tempfile.TemporaryDirectory() as directory:
         assert res.status == 302 and res.getheader('Location') == '/?v=' + module.APP_VERSION
         assert 'no-store' in res.getheader('Cache-Control')
         res.read(); conn.close()
+        trace = 'a' * 32
+        reply = req('POST', '/upload?trace=' + trace, b'abc', {'X-File-Name': 'trace.bin', 'X-File-Size': '10', 'X-Transfer-Offset': '0'})
+        assert reply[0] == 200
+        trace_state = req('GET', '/api/upload-state?id=' + trace)[1]
+        assert trace_state['phase'] == 'response' and trace_state['response']['received'] == 3
         assert upload('test%20.bin', 10, 0, b'abc')[1]['received'] == 3
         assert status('test%20.bin', 10)['offset'] == 3
         assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409

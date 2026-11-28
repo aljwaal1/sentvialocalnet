@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.26"
+APP_VERSION = "2.1.27"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -443,7 +443,22 @@ class HubState:
             )
 
 
+# Bounded in-memory diagnostics for the current chunk.
+_UPLOAD_TRACE = {}
+_UPLOAD_TRACE_LOCK = threading.Lock()
+
 class TransferHandler(BaseHTTPRequestHandler):
+    def _trace(self, **values):
+        token = getattr(self, "_trace_token", "")
+        if not token:
+            return
+        with _UPLOAD_TRACE_LOCK:
+            if token not in _UPLOAD_TRACE:
+                if len(_UPLOAD_TRACE) >= 128:
+                    _UPLOAD_TRACE.pop(next(iter(_UPLOAD_TRACE)), None)
+                _UPLOAD_TRACE[token] = {}
+            _UPLOAD_TRACE[token].update(values, updated=time.monotonic())
+
     server_version = f"SendViaLocalNet/{APP_VERSION}"
 
     @property
@@ -459,6 +474,8 @@ class TransferHandler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Content-Type, X-File-Name, X-File-Size, X-Relative-Path, X-Entry-Type, X-Conflict-Policy, X-Transfer-Offset")
 
     def _json(self, value: Any, status: int = 200) -> None:
+        if getattr(self, "_trace_token", "") and isinstance(value, dict):
+            self._trace(phase="response", response={k: value[k] for k in ("ok", "received", "completed", "partial", "skipped") if k in value}, status=status)
         data = json.dumps(value, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self._cors()
@@ -525,6 +542,13 @@ class TransferHandler(BaseHTTPRequestHandler):
             self._serve_file(web_root / "icon.svg", "image/svg+xml")
         elif path == "/upload":
             self._text(f"SVLN|{self.state.store.get_device_name()}|windows|{self.state.store.get_device_id()}")
+        elif path == "/api/upload-state":
+            token = query.get("id", [""])[0]
+            with _UPLOAD_TRACE_LOCK:
+                entry = dict(_UPLOAD_TRACE.get(token, {}))
+            if entry:
+                entry["age_seconds"] = round(time.monotonic() - entry.pop("updated"), 1)
+            self._json({"ok": bool(entry), **entry})
         elif path == "/api/resume-status":
             self._handle_resume_status(query)
         elif path == "/api/info":
@@ -561,6 +585,9 @@ class TransferHandler(BaseHTTPRequestHandler):
         if parsed.path in ("/api/register", "/api/heartbeat"):
             self._handle_registration()
         elif parsed.path == "/upload":
+            token = urllib.parse.parse_qs(parsed.query).get("trace", [""])[0]
+            self._trace_token = token if len(token) == 32 and all(c in "0123456789abcdef" for c in token) else ""
+            self._trace(phase="request", bytes_read=0)
             self._handle_direct_upload()
         elif parsed.path == "/api/hub-upload":
             self._handle_hub_upload(parsed)
@@ -652,6 +679,7 @@ class TransferHandler(BaseHTTPRequestHandler):
             filename = urllib.parse.unquote(raw_name) if raw_name else f"received_{int(time.time())}.bin"
             relative = urllib.parse.unquote(self.headers.get("X-Relative-Path", ""))
             target, _ = self._resolve_receive_target(filename, relative)
+            self._trace(phase="waiting_lock")
             with receive_lock(target):
                 self._direct_upload_locked()
         except ValueError as exc:
@@ -730,13 +758,17 @@ class TransferHandler(BaseHTTPRequestHandler):
                 mode = "wb"
 
             remaining = length
+            self._trace(phase="opening", expected=length, bytes_read=0)
             with temp.open(mode) as output:
                 while remaining > 0:
+                    self._trace(phase="reading", bytes_read=length-remaining)
                     chunk = self.rfile.read1(min(BUFFER_SIZE, remaining))
                     if not chunk:
                         raise IOError("انقطع الإرسال")
+                    self._trace(phase="writing", bytes_read=length-remaining+len(chunk))
                     output.write(chunk)
                     remaining -= len(chunk)
+                self._trace(phase="closing", bytes_read=length)
 
             received = temp.stat().st_size
             if received < total_size:
@@ -754,6 +786,7 @@ class TransferHandler(BaseHTTPRequestHandler):
             self._json({"ok": False, "error": str(exc), "code": "INVALID_NAME"}, 422)
         except (BrokenPipeError, ConnectionResetError, TimeoutError):
             # Retain partial bytes, release the lock and close the stalled socket.
+            self._trace(phase="socket_closed")
             self.close_connection = True
         except Exception as exc:
             # Keep .svln.part for resume after Wi-Fi/app interruption.

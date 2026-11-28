@@ -24,7 +24,7 @@ class MockFileReader {readAsArrayBuffer(slice){this.result=new ArrayBuffer(slice
 const ctx={FileReader:MockFileReader,XMLHttpRequest:MockXHR,activeControllers:new Set(),transferCancelled:false,transferPhase:'primary',
  Date,navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:1},relPath:f=>f.name,
  recordWindowsRename(){},getResumeState:async()=>state,isPermanentTransferError:()=>false,
- setTimeout,clearTimeout,Error,Number,Math,Promise,JSON,encodeURIComponent};
+ setTimeout,clearTimeout,setInterval,clearInterval,Error,Number,Math,Promise,JSON,encodeURIComponent};
 vm.createContext(ctx);vm.runInContext(block,ctx);
 function file(size){return {name:'test.pdf',size,slice:(a,b)=>({size:b-a})};}
 (async()=>{
