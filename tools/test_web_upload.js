@@ -28,9 +28,15 @@ function file(size){return {name:'test.pdf',size,slice:(a,b)=>({size:b-a})};}
   assert.equal(await ctx.postRaw('',file(35*1024*1024),n=>progress.push(n)),true);
   assert.equal(uploaded.length,1);assert.equal(uploaded[0].size,35*1024*1024);
   assert.equal(progress.at(-1),35*1024*1024);
+  assert.equal(ctx.nextChunkSize(32*1024*1024,32*1024*1024,1000),64*1024*1024);
+  assert.equal(ctx.nextChunkSize(32*1024*1024,32*1024*1024,120000),16*1024*1024);
+  assert.equal(ctx.nextChunkSize(4*1024*1024,0,0,true),4*1024*1024);
   uploaded=[];state={offset:7*1024*1024,completed:false};
   assert.equal(await ctx.postRaw('',file(80*1024*1024)),true);
   assert.equal(Number(uploaded[0].offset),7*1024*1024);
   assert.equal(state.offset,80*1024*1024);
+  let expected=7*1024*1024;
+  for(const part of uploaded){assert.equal(Number(part.offset),expected);expected+=part.size;assert(part.size<=64*1024*1024);}
+  assert.equal(expected,80*1024*1024);
   console.log('WEB UPLOAD TESTS OK');
 })().catch(e=>{console.error(e);process.exitCode=1});
