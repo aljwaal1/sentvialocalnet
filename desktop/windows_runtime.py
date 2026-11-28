@@ -7,7 +7,7 @@ from typing import Callable, Optional
 
 CONTROL_HOST = "127.0.0.1"
 CONTROL_PORT = 5053
-APP_VERSION = "2.2.0"
+APP_VERSION = "2.1.32"
 
 
 class RuntimeControl:
@@ -125,7 +125,7 @@ def enhance_windows_ui(app_module) -> None:
 
     def build_ui(self) -> None:
         original_build(self)
-        self.root.title(f"{app_module.DISPLAY_NAME} — {APP_VERSION}")
+        self.root.title(f"{app_module.DISPLAY_NAME} — v{app_module.APP_VERSION}")
         self.current_ip_var = tk.StringVar(value="جاري تحديد IP الحالي...")
         try:
             container = self.root.winfo_children()[0]

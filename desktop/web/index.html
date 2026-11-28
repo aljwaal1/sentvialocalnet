@@ -7,28 +7,1056 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="نقل محلي">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest?v=2.1.32">
 <link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
-<title>نقل محلي Pro</title>
+<title>نقل محلي Pro — v2.1.32</title>
 <style>
 :root{--bg:#f4f6fc;--panel:#fff;--text:#101828;--muted:#667085;--line:#e4e7ec;--primary:#4f46e5;--purple:#7c3aed;--green:#12b76a;--red:#f04438;--blue:#0284c7;--shadow:0 18px 55px rgba(16,24,40,.10);--radius:23px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 85% 0,#ddd9ff,transparent 32%),linear-gradient(135deg,#f8fafc,#eef2ff)}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:19px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(16,24,40,.07)}.brand{display:flex;gap:10px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:24px;background:linear-gradient(135deg,var(--primary),#06b6d4)}.brand b{display:block}.brand small{display:block;color:var(--muted);margin-top:2px}.online{font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;background:#ecfdf3;color:#027a48}.hero{margin-top:14px;padding:23px;border-radius:27px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 25%),linear-gradient(135deg,#4338ca,#7c3aed 60%,#0891b2);box-shadow:var(--shadow)}.hero h1{margin:0 0 7px;font-size:28px}.hero p{margin:0;color:#ede9fe;line-height:1.75}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:15px}.stat{padding:13px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#e0e7ff}.grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:14px;margin-top:14px}.card{background:var(--panel);border-radius:var(--radius);padding:16px;box-shadow:0 10px 35px rgba(16,24,40,.07)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.head h2{font-size:18px;margin:0}.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;background:#eef2ff;color:#4338ca}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:5px;background:#f2f4f7;border-radius:14px;margin-bottom:13px}.tab{border:0;background:transparent;padding:10px 6px;border-radius:10px;color:#667085;font-weight:800}.tab.active{background:#fff;color:#4338ca;box-shadow:0 4px 14px rgba(16,24,40,.08)}.panel{display:none}.panel.active{display:block}label{display:block;font-size:12px;font-weight:800;color:#475467;margin:8px 0 5px}input,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;outline:none;background:#fff}input:focus,select:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.12)}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:13px;padding:12px 13px;font-weight:800}.primary{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff}.soft{background:#eef2ff;color:#4338ca}.green{background:#ecfdf3;color:#027a48}.danger{background:#fef3f2;color:#b42318}.full{width:100%}.devices,.files,.inbox{display:grid;gap:8px}.device,.file,.incoming{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:15px;background:#fff}.device.selected{background:#f8faff;border-color:#818cf8}.check{width:18px;height:18px;accent-color:#6366f1}.ico{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#f2f4ff;font-size:20px}.name{font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:var(--muted);margin-top:3px;direction:ltr;text-align:right}.mini{border:0;border-radius:9px;padding:7px;background:#f2f4f7}.drop{text-align:center;padding:27px 14px;border:2px dashed #c7d2fe;border-radius:19px;background:linear-gradient(#fafaff,#fff)}.drop.drag{background:#eef2ff;border-color:#6366f1}.cloud{font-size:43px}.drop h3{margin:7px 0 4px}.drop p{margin:0 0 12px;color:var(--muted);font-size:12px}#fileInput{display:none}.status{white-space:pre-wrap;line-height:1.65;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;color:#475467;font-size:13px}.progress{height:7px;background:#eaecf0;border-radius:999px;overflow:hidden;margin-top:8px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4);transition:.25s}.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:15px}.download{text-decoration:none;padding:9px 11px;border-radius:11px;background:#ecfdf3;color:#027a48;font-weight:800;font-size:12px}.install{padding:13px;border-radius:15px;background:#fffaeb;border:1px solid #fedf89;color:#7a2e0e;font-size:13px;line-height:1.7}.toast{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100;background:#101828;color:#fff;padding:12px 14px;border-radius:13px;opacity:0;transform:translateY(18px);transition:.25s;text-align:center}.toast.show{opacity:1;transform:none}@media(max-width:850px){.grid{grid-template-columns:1fr}.app{padding:9px}.hero{padding:19px;border-radius:22px}.hero h1{font-size:24px}.brand small{display:none}}@media(max-width:520px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:19px}.card{padding:13px;border-radius:18px}.tabs{font-size:12px}.device,.file,.incoming{grid-template-columns:auto 1fr}.device .mini,.incoming .download{grid-column:2}.nav{border-radius:15px}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 85% 0,#ddd9ff,transparent 32%),linear-gradient(135deg,#f8fafc,#eef2ff)}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:19px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(16,24,40,.07)}.brand{display:flex;gap:10px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:24px;background:linear-gradient(135deg,var(--primary),#06b6d4)}.brand b{display:block}.brand small{display:block;color:var(--muted);margin-top:2px}.online{font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;background:#ecfdf3;color:#027a48}.hero{margin-top:14px;padding:23px;border-radius:27px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 25%),linear-gradient(135deg,#4338ca,#7c3aed 60%,#0891b2);box-shadow:var(--shadow)}.hero h1{margin:0 0 7px;font-size:28px}.hero p{margin:0;color:#ede9fe;line-height:1.75}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:15px}.stat{padding:13px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#e0e7ff}.grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:14px;margin-top:14px}.card{background:var(--panel);border-radius:var(--radius);padding:16px;box-shadow:0 10px 35px rgba(16,24,40,.07)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.head h2{font-size:18px;margin:0}.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;background:#eef2ff;color:#4338ca}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:5px;background:#f2f4f7;border-radius:14px;margin-bottom:13px}.tab{border:0;background:transparent;padding:10px 6px;border-radius:10px;color:#667085;font-weight:800}.tab.active{background:#fff;color:#4338ca;box-shadow:0 4px 14px rgba(16,24,40,.08)}.panel{display:none}.panel.active{display:block}label{display:block;font-size:12px;font-weight:800;color:#475467;margin:8px 0 5px}input,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;outline:none;background:#fff}input:focus,select:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.12)}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:13px;padding:12px 13px;font-weight:800}.primary{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff}.soft{background:#eef2ff;color:#4338ca}.green{background:#ecfdf3;color:#027a48}.danger{background:#fef3f2;color:#b42318}.full{width:100%}.devices,.files,.inbox{display:grid;gap:8px}.device,.file,.incoming{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:15px;background:#fff}.device.selected{background:#f8faff;border-color:#818cf8}.check{width:18px;height:18px;accent-color:#6366f1}.ico{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#f2f4ff;font-size:20px}.name{font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:var(--muted);margin-top:3px;direction:ltr;text-align:right}.mini{border:0;border-radius:9px;padding:7px;background:#f2f4f7}.drop{text-align:center;padding:27px 14px;border:2px dashed #c7d2fe;border-radius:19px;background:linear-gradient(#fafaff,#fff)}.drop.drag{background:#eef2ff;border-color:#6366f1}.cloud{font-size:43px}.drop h3{margin:7px 0 4px}.drop p{margin:0 0 12px;color:var(--muted);font-size:12px}#fileInput,#singleInput,#folderInput{display:none}.status{white-space:pre-wrap;line-height:1.65;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;color:#475467;font-size:13px}.progress{height:7px;background:#eaecf0;border-radius:999px;overflow:hidden;margin-top:8px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4);transition:.25s}.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:15px}.download{text-decoration:none;padding:9px 11px;border-radius:11px;background:#ecfdf3;color:#027a48;font-weight:800;font-size:12px}.install{padding:13px;border-radius:15px;background:#fffaeb;border:1px solid #fedf89;color:#7a2e0e;font-size:13px;line-height:1.7}.toast{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100;background:#101828;color:#fff;padding:12px 14px;border-radius:13px;opacity:0;transform:translateY(18px);transition:.25s;text-align:center}.toast.show{opacity:1;transform:none}@media(max-width:850px){.grid{grid-template-columns:1fr}.app{padding:9px}.hero{padding:19px;border-radius:22px}.hero h1{font-size:24px}.brand small{display:none}}@media(max-width:520px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:19px}.card{padding:13px;border-radius:18px}.tabs{font-size:12px}.device,.file,.incoming{grid-template-columns:auto 1fr}.device .mini,.incoming .download{grid-column:2}.nav{border-radius:15px}}
+#transferDock{position:fixed;z-index:90;bottom:max(8px,env(safe-area-inset-bottom));left:10px;right:10px;max-width:680px;margin:auto;background:#fff;border:1px solid #c7d2fe;border-radius:18px;padding:12px;box-shadow:0 8px 30px #10182833;color:#101828}
+#transferDock[hidden]{display:none}#transferDock .dockHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#dockFile{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:70%}#dockMetrics{font-size:13px;line-height:1.6;white-space:pre-line}body.transferActive .app{padding-bottom:210px}#fileList{max-height:320px;overflow:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
 <div class="app">
-<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div class="online" id="onlineState">● متصل</div></nav>
-<section class="hero"><h1>أرسل واستقبل بلا كابلات</h1><p>تعمل هذه الواجهة من الآيفون أو الآيباد أو أي متصفح داخل شبكة المنزل أو العمل.</p><div class="stats"><div class="stat"><b id="targetCount">0</b><span>جهاز محدد</span></div><div class="stat"><b id="fileCount">0</b><span>ملف مختار</span></div><div class="stat"><b id="inboxCount">0</b><span>ملف وارد</span></div></div></section>
+<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="badge" id="appVersion" style="font-size:14px;white-space:nowrap;direction:ltr" aria-label="App version">v2.1.32</span><div class="online" id="onlineState">● متصل</div></div></nav>
+<section class="hero"><h1>إرسال ⇄ استقبال باتجاهين</h1><p>انقل الملفات في الاتجاهين بين iPhone وWindows وAndroid داخل نفس شبكة Wi‑Fi.</p><div class="stats"><div class="stat"><b id="targetCount">0</b><span>جهاز محدد</span></div><div class="stat"><b id="fileCount">0</b><span>ملف مختار</span></div><div class="stat"><b id="inboxCount">0</b><span>ملف وارد</span></div></div></section>
 <div class="grid">
 <section class="card"><div class="head"><h2>إعداد الجهاز</h2><span class="badge">يحفظ محليًا</span></div><label>اسم هذا الجهاز</label><input id="myName" placeholder="مثال: آيفون أسامة"><label>نوع الجهاز</label><select id="myType"><option value="iphone">🍎 آيفون / آيباد</option><option value="android">🤖 أندرويد</option><option value="laptop">💻 لابتوب</option><option value="web">🌐 متصفح</option></select><button class="btn primary full" style="margin-top:10px" onclick="saveIdentity()">حفظ وتفعيل الجهاز</button><div class="install" style="margin-top:12px"><b>تثبيت على الآيفون:</b> افتح قائمة المشاركة في Safari ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>. ستظهر الأداة بأيقونة وتفتح كأنها تطبيق.</div><div class="head" style="margin-top:16px"><h2>الأجهزة المستهدفة</h2><button class="btn soft" onclick="selectAll()">تحديد الكل</button></div><div id="deviceList" class="devices"></div><div class="head" style="margin-top:16px"><h2>إضافة Android مباشر</h2><span class="badge">IP اختياري</span></div><div class="row"><input id="directName" placeholder="اسم الجهاز"><input id="directIp" inputmode="decimal" placeholder="192.168.1.20"></div><button class="btn soft full" style="margin-top:8px" onclick="saveDirectDevice()">+ حفظ الجهاز</button></section>
 <section class="card"><div class="tabs"><button id="sendTab" class="tab active" onclick="showTab('send')">📤 إرسال</button><button id="receiveTab" class="tab" onclick="showTab('receive')">📥 استقبال</button><button id="helpTab" class="tab" onclick="showTab('help')">ℹ️ مساعدة</button></div>
-<div id="sendPanel" class="panel active"><div id="dropZone" class="drop"><div class="cloud">☁️</div><h3>اختر الملفات أو اسحبها هنا</h3><p>يمكن اختيار عدة ملفات وإرسالها لعدة أجهزة معًا.</p><button class="btn primary" onclick="fileInput.click()">اختيار الملفات</button><input id="fileInput" type="file" multiple></div><div id="fileList" class="files" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn primary" onclick="sendFiles()">🚀 إرسال الآن</button><button class="btn danger" onclick="clearFiles()">مسح الملفات</button></div><div id="status" class="status">جاهز للإرسال والاستقبال.</div><div class="progress"><span id="progress"></span></div></div>
+<div id="sendPanel" class="panel active"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px"><small id="versionStatus" role="status">جارٍ التحقق من الإصدار…</small><button class="btn soft" onclick="refreshAppVersion()">تحديث التطبيق</button></div>
+<div class="row" style="margin-bottom:10px">
+  <button id="copyModeBtn" class="btn primary" onclick="setTransferMode('copy')">📋 نسخ</button>
+  <button id="moveModeBtn" class="btn soft" onclick="setTransferMode('move')">➡️ نقل</button>
+</div>
+<div id="moveModeNote" class="install" style="display:none;margin-bottom:10px"><b>نقل آمن:</b> سنرسل نسخة إلى الكمبيوتر أولًا. بعد التحقق من الملفات احذف الأصل يدويًا من Files. لا يستطيع Safari حذف الملفات الأصلية تلقائيًا. النسخ العادي يبقي الأصل.</div>
+<div id="dropZone" class="drop"><div class="cloud">☁️</div><h3>ماذا تريد أن ترسل؟</h3><p>اختر ملفًا أو ملفات، أو أضف مجلدًا كاملًا. يمكنك الضغط على «إضافة مجلد» أكثر من مرة لإرسال عدة مجلدات معًا، بما فيها المجلدات الفرعية.</p><button class="btn primary full" style="margin-bottom:8px" onclick="openOnMyIPhonePicker()">📱 اختيار محتويات On My iPhone</button><div class="row"><button class="btn primary" onclick="singleInput.click()">📄 ملف</button><button class="btn primary" onclick="fileInput.click()">🗂️ ملفات</button></div><button class="btn soft full" style="margin-top:8px" onclick="openFolderPicker()">📁 إضافة مجلد آخر</button><p id="iosAllHint" style="margin-top:10px">على iPhone: افتح <b>On My iPhone</b> من نافذة Files ثم اختر المجلد الذي تريد نقله. إذا سمح iOS باختيار الجذر نفسه فسيتم إرسال كل ما بداخله؛ وإذا لم يسمح، اختر المجلدات الظاهرة واحدًا تلو الآخر.</p><input id="singleInput" type="file"><input id="fileInput" type="file" multiple><input id="folderInput" type="file" webkitdirectory directory multiple></div><div id="folderSummary" class="status" style="display:none"></div><div id="fileList" class="files" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button id="sendNowBtn" class="btn primary" onclick="sendFiles()">🚀 إرسال الآن</button><button id="cancelSendBtn" class="btn danger" style="display:none" onclick="cancelCurrentTransfer()">⛔ إيقاف</button></div><button class="btn primary full" style="margin-top:8px" onclick="sendMissingOnly()">📂 إرسال الملفات غير الموجودة على الكمبيوتر</button><button class="btn soft full" style="margin-top:8px" onclick="clearFiles()">مسح الملفات</button><div id="status" class="status">جاهز للإرسال والاستقبال.</div>
+<button id="retryFailedBtn" class="btn primary full" style="display:none;margin-top:8px" onclick="retryFailedTransfers()">إعادة إرسال الملفات الفاشلة فقط</button><div id="failureSummary" class="install" style="display:none;margin-top:10px"></div>
+<button class="btn soft full" style="margin-top:8px" onclick="downloadSenderInventory()">⬇️ تقرير الملفات المختارة والمرسلة (JSON)</button>
+<button id="copyTransferReportBtn" class="btn soft full" style="display:none;margin-top:8px" onclick="copyTransferReport()">📋 نسخ تقرير النقل</button>
+<button id="downloadFailureReportBtn" class="btn soft full" style="display:none;margin-top:8px" onclick="downloadFailureReport()">⬇️ تنزيل تقرير أسباب الفشل</button>
+<div id="liveTransfer" class="status" style="display:none;margin-top:8px" aria-live="polite"></div><div class="progress"><span id="progress"></span></div></div>
 <div id="receivePanel" class="panel"><div class="head"><h2>الملفات الواردة</h2><button class="btn soft" onclick="loadInbox()">تحديث</button></div><div id="inbox" class="inbox"></div></div>
-<div id="helpPanel" class="panel"><div class="install"><b>قبل الاستخدام:</b><br>• يجب أن يكون الكمبيوتر والهاتف على شبكة Wi‑Fi نفسها.<br>• اترك برنامج Windows مفتوحًا ليعمل كمركز اتصال للآيفون.<br>• لإرسال مباشر إلى Android، شغّل الاستقبال في تطبيق Android ثم أضف IP الخاص به.<br>• الملفات الواردة للآيفون تظهر في تبويب استقبال، ثم اضغط تنزيل.</div></div>
-</section></div></div><div id="toast" class="toast"></div>
+<div id="helpPanel" class="panel"><div class="install"><b>قبل الاستخدام:</b><br>• يجب أن يكون الكمبيوتر والهاتف على شبكة Wi‑Fi نفسها.<br>• اترك برنامج Windows مفتوحًا ليعمل كمركز اتصال للآيفون. حدد مجلد الاستقبال أو افتحه من واجهة برنامج Windows.<br>• لإرسال مباشر إلى Android، شغّل الاستقبال في تطبيق Android ثم أضف IP الخاص به.<br>• النقل يعمل باتجاهين: أي جهاز يمكن أن يرسل أو يستقبل.<br>• الملفات الواردة للآيفون تظهر في تبويب استقبال، ثم اضغط تنزيل.</div></div>
+</section></div></div><div id="toast" class="toast"></div><section id="transferDock" hidden aria-label="متابعة النقل"><div class="dockHead"><b id="dockFile">جارٍ تجهيز النقل</b><button class="btn danger" onclick="cancelCurrentTransfer()">إيقاف</button></div><div id="dockMetrics" aria-live="polite"></div><div class="progress"><span id="dockProgress"></span></div></section>
 <script>
-const ID_KEY='svln_web_id',NAME_KEY='svln_web_name',TYPE_KEY='svln_web_type',DIRECT_KEY='svln_direct_devices';let myId=localStorage.getItem(ID_KEY)||('web-'+Date.now()+'-'+Math.random().toString(16).slice(2));let files=[],hubDevices=[],directDevices=[],selected=new Set();localStorage.setItem(ID_KEY,myId);const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(1)+' GB';function icon(t){return({iphone:'🍎',android:'🤖',laptop:'💻',web:'🌐',windows:'🖥️'})[t]||'📡'}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function loadLocal(){try{directDevices=JSON.parse(localStorage.getItem(DIRECT_KEY)||'[]')}catch{directDevices=[]}$('myName').value=localStorage.getItem(NAME_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'آيفون جديد':'جهاز ويب');$('myType').value=localStorage.getItem(TYPE_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'iphone':'web')}async function register(){const name=$('myName').value.trim()||'جهاز ويب',type=$('myType').value;localStorage.setItem(NAME_KEY,name);localStorage.setItem(TYPE_KEY,type);try{await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})});$('onlineState').textContent='● متصل';$('onlineState').style.background='#ecfdf3';await loadHubDevices()}catch{$('onlineState').textContent='● غير متصل';$('onlineState').style.background='#fef3f2'}}function saveIdentity(){register();toast('تم حفظ اسم الجهاز')}async function heartbeat(){const name=localStorage.getItem(NAME_KEY)||'جهاز ويب',type=localStorage.getItem(TYPE_KEY)||'web';try{await fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})})}catch{}}async function loadHubDevices(){try{const r=await fetch('/api/devices?current_id='+encodeURIComponent(myId));const d=await r.json();hubDevices=d.devices||[]}catch{hubDevices=[]}renderDevices()}function saveDirectDevice(){const name=$('directName').value.trim(),ip=$('directIp').value.trim();if(!/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(ip)){toast('عنوان IP غير صحيح');return}const old=directDevices.find(d=>d.ip===ip);if(old)old.name=name||old.name;else directDevices.unshift({name:name||('جهاز '+ip),ip,type:'android'});localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));selected.add('direct:'+ip);$('directName').value='';$('directIp').value='';renderDevices()}function removeDirect(ip){directDevices=directDevices.filter(d=>d.ip!==ip);selected.delete('direct:'+ip);localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));renderDevices()}function renderDevices(){const all=[{key:'windows',name:'هذا الكمبيوتر',type:'windows',sub:location.host},...hubDevices.map(d=>({key:'hub:'+d.id,name:d.name,type:d.type,sub:'متصل الآن'})),...directDevices.map(d=>({key:'direct:'+d.ip,name:d.name,type:d.type||'android',sub:d.ip+':5051',direct:true,ip:d.ip}))];$('deviceList').innerHTML=all.map(d=>`<div class="device ${selected.has(d.key)?'selected':''}"><input class="check" type="checkbox" ${selected.has(d.key)?'checked':''} onchange="toggleTarget('${esc(d.key)}',this.checked)"><div style="display:flex;gap:9px;align-items:center;min-width:0"><div class="ico">${icon(d.type)}</div><div style="min-width:0"><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.sub)}</div></div></div>${d.direct?`<button class="mini" onclick="removeDirect('${esc(d.ip)}')">🗑</button>`:'<span>›</span>'}</div>`).join('')||'<div class="empty">لا توجد أجهزة.</div>';updateStats()}function toggleTarget(k,on){on?selected.add(k):selected.delete(k);renderDevices()}function selectAll(){const keys=['windows',...hubDevices.map(d=>'hub:'+d.id),...directDevices.map(d=>'direct:'+d.ip)];if(keys.length&&keys.every(k=>selected.has(k)))selected.clear();else keys.forEach(k=>selected.add(k));renderDevices()}function addFiles(list){const known=new Set(files.map(f=>f.name+'|'+f.size+'|'+f.lastModified));for(const f of list){const k=f.name+'|'+f.size+'|'+f.lastModified;if(!known.has(k)){files.push(f);known.add(k)}}renderFiles()}function renderFiles(){$('fileList').innerHTML=files.map((f,i)=>`<div class="file"><div class="ico">📄</div><div style="min-width:0"><div class="name">${esc(f.name)}</div><div class="sub">${fmt(f.size)}</div></div><button class="mini" onclick="files.splice(${i},1);renderFiles()">✕</button></div>`).join('');updateStats()}function clearFiles(){files=[];$('fileInput').value='';renderFiles()}function updateStats(){$('targetCount').textContent=selected.size;$('fileCount').textContent=files.length}async function postRaw(url,file){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-File-Name':encodeURIComponent(file.name),'X-File-Size':String(file.size)},body:file});if(!r.ok)throw new Error('HTTP '+r.status);return r}async function sendFiles(){if(!selected.size){toast('حدد جهازًا واحدًا على الأقل');return}if(!files.length){toast('اختر ملفًا واحدًا على الأقل');return}const direct=[...selected].filter(k=>k.startsWith('direct:')).map(k=>k.slice(7)),hub=[...selected].filter(k=>k.startsWith('hub:')).map(k=>k.slice(4)),toWindows=selected.has('windows');const total=files.length*((toWindows?1:0)+direct.length+(hub.length?1:0));let done=0,ok=0,fail=0;$('progress').style.width='0%';for(const file of files){const jobs=[];if(toWindows)jobs.push(postRaw('/upload',file));for(const ip of direct)jobs.push(postRaw('http://'+ip+':5051/upload',file));if(hub.length){const sender=encodeURIComponent(localStorage.getItem(NAME_KEY)||'جهاز ويب');const url='/api/hub-upload?recipients='+encodeURIComponent(hub.join(','))+'&filename='+encodeURIComponent(file.name)+'&sender_name='+sender;jobs.push(fetch(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status)}))}for(const job of jobs){try{await job;ok++}catch(e){fail++}done++;$('progress').style.width=Math.round(done/Math.max(1,total)*100)+'%';$('status').textContent=`جاري الإرسال...\nاكتمل ${done} من ${total}\nنجح: ${ok} | فشل: ${fail}`}}$('status').textContent=`انتهى الإرسال.\nنجح: ${ok}\nفشل: ${fail}`;toast(fail?'انتهى مع بعض الأخطاء':'تم الإرسال بنجاح')}async function loadInbox(){try{const r=await fetch('/api/inbox/'+encodeURIComponent(myId));const d=await r.json(),arr=d.files||[];$('inboxCount').textContent=arr.length;$('inbox').innerHTML=arr.length?arr.map(f=>`<div class="incoming"><div class="ico">📥</div><div style="min-width:0"><div class="name">${esc(f.filename)}</div><div class="sub">من ${esc(f.sender_name)} • ${fmt(f.size)}</div></div><a class="download" href="/api/download/${encodeURIComponent(f.id)}/${encodeURIComponent(myId)}" onclick="setTimeout(loadInbox,1500)">تنزيل</a></div>`).join(''):'<div class="empty">لا توجد ملفات واردة حاليًا.</div>'}catch{$('inbox').innerHTML='<div class="empty">تعذر تحميل الملفات الواردة.</div>'}}function showTab(t){for(const n of ['send','receive','help']){$(n+'Panel').classList.toggle('active',n===t);$(n+'Tab').classList.toggle('active',n===t)}if(t==='receive')loadInbox()}$('fileInput').addEventListener('change',e=>addFiles([...e.target.files]));const dz=$('dropZone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));loadLocal();register();loadInbox();setInterval(()=>{heartbeat();loadHubDevices();loadInbox()},5000);if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const ID_KEY='svln_web_id',NAME_KEY='svln_web_name',TYPE_KEY='svln_web_type',DIRECT_KEY='svln_direct_devices';let myId=localStorage.getItem(ID_KEY)||('web-'+Date.now()+'-'+Math.random().toString(16).slice(2));let files=[],hubDevices=[],directDevices=[],selected=new Set(['windows']);localStorage.setItem(ID_KEY,myId);const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(1)+' GB';function icon(t){return({iphone:'🍎',android:'🤖',laptop:'💻',web:'🌐',windows:'🖥️'})[t]||'📡'}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function loadLocal(){try{directDevices=JSON.parse(localStorage.getItem(DIRECT_KEY)||'[]')}catch{directDevices=[]}$('myName').value=localStorage.getItem(NAME_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'آيفون جديد':'جهاز ويب');$('myType').value=localStorage.getItem(TYPE_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'iphone':'web')}async function register(){const name=$('myName').value.trim()||'جهاز ويب',type=$('myType').value;localStorage.setItem(NAME_KEY,name);localStorage.setItem(TYPE_KEY,type);try{await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})});$('onlineState').textContent='● متصل';$('onlineState').style.background='#ecfdf3';await loadHubDevices()}catch{$('onlineState').textContent='● غير متصل';$('onlineState').style.background='#fef3f2'}}function saveIdentity(){register();toast('تم حفظ اسم الجهاز')}async function heartbeat(){const name=localStorage.getItem(NAME_KEY)||'جهاز ويب',type=localStorage.getItem(TYPE_KEY)||'web';try{await fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})})}catch{}}async function loadHubDevices(){try{const r=await fetch('/api/devices?current_id='+encodeURIComponent(myId));const d=await r.json();hubDevices=d.devices||[]}catch{hubDevices=[]}renderDevices()}function saveDirectDevice(){if(transferRunning)return;const name=$('directName').value.trim(),ip=$('directIp').value.trim();if(!/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(ip)){toast('عنوان IP غير صحيح');return}const old=directDevices.find(d=>d.ip===ip);if(old)old.name=name||old.name;else directDevices.unshift({name:name||('جهاز '+ip),ip,type:'android'});localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));selected.add('direct:'+ip);$('directName').value='';$('directIp').value='';renderDevices()}function removeDirect(ip){if(transferRunning)return;directDevices=directDevices.filter(d=>d.ip!==ip);selected.delete('direct:'+ip);localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));renderDevices()}function renderDevices(){const all=[{key:'windows',name:'هذا الكمبيوتر',type:'windows',sub:location.host},...hubDevices.map(d=>({key:'hub:'+d.id,name:d.name,type:d.type,sub:'متصل الآن'})),...directDevices.map(d=>({key:'direct:'+d.ip,name:d.name,type:d.type||'android',sub:d.ip+':5051',direct:true,ip:d.ip}))];$('deviceList').innerHTML=all.map(d=>`<div class="device ${selected.has(d.key)?'selected':''}"><input class="check" type="checkbox" ${selected.has(d.key)?'checked':''} onchange="toggleTarget('${esc(d.key)}',this.checked)"><div style="display:flex;gap:9px;align-items:center;min-width:0"><div class="ico">${icon(d.type)}</div><div style="min-width:0"><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.sub)}</div></div></div>${d.direct?`<button class="mini" onclick="removeDirect('${esc(d.ip)}')">🗑</button>`:'<span>›</span>'}</div>`).join('')||'<div class="empty">لا توجد أجهزة.</div>';updateStats()}function toggleTarget(k,on){if(transferRunning){renderDevices();return;}on?selected.add(k):selected.delete(k);renderDevices()}function selectAll(){if(transferRunning)return;const keys=['windows',...hubDevices.map(d=>'hub:'+d.id),...directDevices.map(d=>'direct:'+d.ip)];if(keys.length&&keys.every(k=>selected.has(k)))selected.clear();else keys.forEach(k=>selected.add(k));renderDevices()}let transferMode='copy';
+function setTransferMode(mode){
+  if(transferRunning){toast('لا يمكن تغيير وضع النقل أثناء الإرسال');return;}
+  transferMode=mode==='move'?'move':'copy';
+  $('copyModeBtn').className='btn '+(transferMode==='copy'?'primary':'soft');
+  $('moveModeBtn').className='btn '+(transferMode==='move'?'primary':'soft');
+  $('moveModeNote').style.display=transferMode==='move'?'block':'none';
+  if(transferMode==='move')toast('النقل مع حذف الأصل يحتاج نسخة iPhone Native');
+}
+function openFolderPicker(){if(transferRunning){toast('انتظر انتهاء الإرسال');return;}const input=$('folderInput');input.value='';input.click();}function openOnMyIPhonePicker(){toast('حدد المجلدات المتاحة من On My iPhone؛ يمكنك إضافة دفعات أخرى');openFolderPicker()}function relPath(f){return (f.webkitRelativePath||f.name||'').replace(/^\/+/, '')}function findSelectionConflict(list){const seen=new Map();for(const f of list){const p=relPath(f),key=p.toLowerCase();if(seen.has(key))return [seen.get(key),p];seen.set(key,p);}return null;}function folderGroups(list){const groups=new Map();for(const f of list){const path=relPath(f),cut=path.indexOf('/');const name=cut<0?'':path.slice(0,cut);const entry=groups.get(name)||{name,count:0,size:0};entry.count++;entry.size+=f.size;groups.set(name,entry);}return [...groups.values()];}function folderPathsAvailable(list){return list.length>0&&list.every(f=>{const p=f.webkitRelativePath;if(typeof p!=='string'||!p.includes('/')||p.includes('\\')||p.includes('\0'))return false;const parts=p.split('/');return parts.every(x=>x&&x!=='.'&&x!=='..')&&parts.at(-1)===f.name;});}function addFolderFiles(list){if(transferRunning)return;if(!folderPathsAvailable(list)){toast('لم يرسل Safari مسارات المجلد أو أنه فارغ؛ لم تتم إضافته لتجنب فقدان الهيكل');return;}addFiles(list);toast('تمت إضافة المجلدات؛ يمكنك اختيار مجلد آخر');}function renderFolderSummary(){const groups=folderGroups(files),el=$('folderSummary');el.style.display=groups.length?'block':'none';el.textContent=groups.length?'المجلدات: '+groups.filter(g=>g.name).length+' | الحجم: '+fmt(groups.reduce((n,g)=>n+g.size,0))+'\n'+groups.map(g=>(g.name?'📁 '+g.name:'📄 ملفات منفردة')+' — '+g.count+' ملف • '+fmt(g.size)).join('\n'):'';}function addFiles(list){if(transferRunning){toast('انتظر انتهاء الإرسال');return;}const known=new Set(files.map(f=>relPath(f)+'|'+f.size+'|'+f.lastModified));for(const f of list){const k=relPath(f)+'|'+f.size+'|'+f.lastModified;if(!known.has(k)){files.push(f);known.add(k)}}renderFiles()}function renderFiles(){renderFolderSummary();$('fileList').innerHTML=files.map((f,i)=>`<div class="file"><div class="ico">${f.webkitRelativePath?'📁':'📄'}</div><div style="min-width:0"><div class="name">${esc(f.name)}</div><div class="sub">${esc(relPath(f))} • ${fmt(f.size)}</div></div><button class="mini" onclick="if(!transferRunning){files.splice(${i},1);renderFiles()}">✕</button></div>`).join('');updateStats()}function clearFiles(){if(transferRunning){toast('انتظر انتهاء الإرسال');return;}files=[];$('fileInput').value='';$('singleInput').value='';$('folderInput').value='';renderFiles()}function updateStats(){$('targetCount').textContent=selected.size;$('fileCount').textContent=files.length}let wakeLock=null;
+let transferWakeActive=false;
+
+async function keepScreenAwake(){
+  transferWakeActive=true;
+  if(!('wakeLock' in navigator))return;
+  try{
+    if(wakeLock)return;
+    wakeLock=await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release',()=>{
+      wakeLock=null;
+      if(transferWakeActive && document.visibilityState==='visible'){
+        setTimeout(()=>keepScreenAwake(),250);
+      }
+    },{once:true});
+  }catch(e){
+    wakeLock=null;
+  }
+}
+
+async function releaseScreenAwake(){
+  transferWakeActive=false;
+  try{
+    if(wakeLock){
+      const lock=wakeLock;
+      wakeLock=null;
+      await lock.release();
+    }
+  }catch(e){}
+}
+
+document.addEventListener('visibilitychange',()=>{
+  if(transferWakeActive && document.visibilityState==='visible'){
+    keepScreenAwake();
+  }
+});
+
+
+
+let lastFailureReport=[];
+let unverifiedExisting=[];
+let lastTransferReport=null;
+let lastSenderRun=null;
+let lastComparison=null;
+function buildSenderInventory(list,run=null){
+  const entries=list.map(f=>({path:relPath(f),bytes:f.size,modified_ms:f.lastModified}));
+  return {schema:'svln-inventory-1',side:'sender',version:'2.1.32',generated_at:new Date().toISOString(),scope:'Files exposed by browser selection only; not full iPhone storage',count:entries.length,total_bytes:entries.reduce((n,f)=>n+f.bytes,0),files:entries,last_transfer:run};
+}
+function downloadSenderInventory(){
+  if(transferRunning){toast('انتظر اكتمال النقل قبل تصدير التقرير');return;}
+  if(!files.length&&!lastSenderRun){toast('اختر الملفات أو المجلدات أولاً، لا يلزم إرسالها');return;}
+  const report=buildSenderInventory(files,lastSenderRun);report.last_comparison=lastComparison;
+  const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='SVLN-iPhone-'+Date.now()+'.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+let renamedForWindows=[];
+
+function recordWindowsRename(file,data){
+  if(!data||!data.renamed_for_windows)return;
+  const originalPath=relPath(file)||file.name;
+  const savedName=data.saved_filename||data.filename||file.name;
+  const key=originalPath+'|'+savedName;
+  if(renamedForWindows.some(x=>x.key===key))return;
+  renamedForWindows.push({
+    key,
+    originalPath,
+    originalName:data.original_filename||file.name,
+    savedName
+  });
+}
+
+
+function targetHealthSnapshot(){
+  return [...targetHealth.entries()].map(([base,s])=>({
+    target:base||'Windows/Local',
+    consecutiveFailures:Number(s.failures||0),
+    paused:!!s.open
+  }));
+}
+
+function makeTransferReport({total,done,ok,fail,retryQueue,phase,cancelled,totalBytes=0,bytesDone=0,existingBytes=0,elapsedSeconds=0,workers=0}){
+  const now=new Date();
+  return {
+    version:'2.1.32',
+    generatedAt:now.toISOString(),
+    localTime:now.toLocaleString(),
+    userAgent:navigator.userAgent,
+    platform:navigator.platform||'',
+    online:navigator.onLine,
+    phase:phase||transferPhase,
+    cancelled:!!cancelled,
+    total:Number(total||0),
+    processed:Number(done||0),
+    succeeded:Number(ok||0),
+    existingUnverified:unverifiedExisting.length,
+    existingPaths:unverifiedExisting.slice(0,200),
+    finalFailed:Number(fail||0),
+    temporaryFailed:Number((retryQueue||[]).length),
+    selectedTargets:[...selected],
+    workerCount:workers,
+    totalBytes,bytesDone,existingBytes,elapsedSeconds,
+    targetHealth:targetHealthSnapshot(),
+    temporaryItems:(retryQueue||[]).slice(0,100).map(x=>({
+      file:x.task?.name||'',
+      path:x.task?.path||'',
+      size:x.task?.size||0,
+      target:x.task?.target||'',
+      error:x.error||''
+    })),
+    renamedForWindowsCount:renamedForWindows.length,
+    renamedForWindows:renamedForWindows.slice(0,200),
+    finalFailures:lastFailureReport.slice(0,200)
+  };
+}
+
+function formatTransferReport(report){
+  if(!report)return 'لا يوجد تقرير نقل حتى الآن.';
+  const lines=[];
+  lines.push('===== SendViaLocalNet Transfer Report =====');
+  lines.push('Version: '+report.version);
+  lines.push('GeneratedAt: '+report.generatedAt);
+  lines.push('LocalTime: '+report.localTime);
+  lines.push('Phase: '+report.phase);
+  lines.push('Cancelled: '+report.cancelled);
+  lines.push('Online: '+report.online);
+  lines.push('Total: '+report.total);
+  lines.push('Processed: '+report.processed);
+  lines.push('Succeeded: '+report.succeeded);
+  lines.push('ExistingUnverified: '+report.existingUnverified);
+  (report.existingPaths||[]).forEach(x=>lines.push('Existing (verify manually): '+x));
+  lines.push('TemporaryFailed: '+report.temporaryFailed);
+  lines.push('FinalFailed: '+report.finalFailed);
+  lines.push('RenamedForWindowsCompatibility: '+(report.renamedForWindowsCount||0));
+  lines.push('Workers: '+report.workerCount);
+  lines.push('TotalBytes: '+report.totalBytes);
+  lines.push('NewlyReceivedBytes: '+report.bytesDone);
+  lines.push('ExistingUnverifiedBytes: '+report.existingBytes);
+  lines.push('ElapsedSeconds: '+report.elapsedSeconds);
+  lines.push('AverageConfirmedBytesPerSecond: '+Math.round(report.bytesDone/Math.max(1,report.elapsedSeconds)));
+  lines.push('SelectedTargets: '+report.selectedTargets.join(', '));
+  lines.push('UserAgent: '+report.userAgent);
+  lines.push('Platform: '+report.platform);
+  lines.push('');
+  lines.push('--- Target Health ---');
+  if(report.targetHealth.length){
+    report.targetHealth.forEach(x=>lines.push(
+      'Target='+x.target+' | ConsecutiveFailures='+x.consecutiveFailures+' | Paused='+x.paused
+    ));
+  }else lines.push('No target health data');
+  lines.push('');
+  lines.push('--- Temporary Failures (max 100) ---');
+  if(report.temporaryItems.length){
+    report.temporaryItems.forEach((x,i)=>lines.push(
+      '#'+(i+1)+' | '+x.file+' | '+x.path+' | '+x.size+' bytes | '+x.target+' | '+x.error
+    ));
+  }else lines.push('None');
+  lines.push('');
+  lines.push('--- Renamed for Windows compatibility (max 200) ---');
+  if(report.renamedForWindows&&report.renamedForWindows.length){
+    report.renamedForWindows.forEach((x,i)=>lines.push(
+      '#'+(i+1)+' | Original='+x.originalPath+' | SavedName='+x.savedName
+    ));
+  }else lines.push('None');
+  lines.push('');
+  lines.push('--- Final Failures (max 200) ---');
+  if(report.finalFailures.length){
+    report.finalFailures.forEach((x,i)=>lines.push(
+      '#'+(i+1)+' | '+x.name+' | '+x.path+' | '+x.size+' bytes | '+x.target+' | '+x.reason+' | '+x.error
+    ));
+  }else lines.push('None');
+  lines.push('===== END REPORT =====');
+  return lines.join('\n');
+}
+
+async function copyTransferReport(){
+  const text=formatTransferReport(lastTransferReport);
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('تم نسخ تقرير النقل');
+  }catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.position='fixed';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('تم نسخ تقرير النقل');
+  }
+}
+
+function showTransferReportButton(){
+  const btn=$('copyTransferReportBtn');
+  if(btn)btn.style.display=lastTransferReport?'block':'none';
+}
+
+function classifyFailure(message){
+  const m=String(message||'').toLowerCase();
+  if(m.includes('تم إيقاف النقل'))return 'تم إيقاف النقل يدويًا';
+  if(m.includes('مهلة')||m.includes('timeout')||m.includes('abort'))return 'انتهاء مهلة الاتصال';
+  if(m.includes('http 422')||m.includes('invalid_name')||m.includes('اسم'))return 'اسم أو مسار غير مقبول';
+  if(m.includes('http 409')||m.includes('offset_mismatch')||m.includes('exists'))return 'تعارض ملف أو عدم تطابق الاستكمال';
+  if(m.includes('http 500')||m.includes('receive failed')||m.includes('write')||m.includes('finalize'))return 'خطأ في الحفظ على الجهاز المستقبل';
+  if(m.includes('file provider'))return 'تعذر قراءة الملف من File Provider';
+  if(m.includes('network')||m.includes('failed to fetch')||m.includes('الاتصال'))return 'انقطاع أو مشكلة شبكة';
+  if(m.includes('load failed'))return 'تعذر تحميل/قراءة الملف أو انقطاع مؤقت';
+  if(m.includes('notreadable')||m.includes('permission')||m.includes('denied')||m.includes('تعذر فتح')||m.includes('تعذر قراءة'))return 'تعذر قراءة الملف من المصدر';
+  return 'سبب غير محدد';
+}
+
+function renderFailureReport(report){
+  lastFailureReport=report||[];
+  const box=$('failureSummary'),btn=$('downloadFailureReportBtn');
+  if(!lastFailureReport.length){
+    box.style.display='none';
+    btn.style.display='none';
+    return;
+  }
+  const counts={};
+  for(const row of lastFailureReport)counts[row.reason]=(counts[row.reason]||0)+1;
+  const parts=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([reason,count])=>'• '+reason+': '+count);
+  box.innerHTML='<b>تقرير أسباب الفشل ('+lastFailureReport.length+')</b><br>'+parts.map(esc).join('<br>');
+  box.style.display='block';
+  btn.style.display='block';
+}
+
+function csvCell(value){
+  return '"'+String(value??'').replace(/"/g,'""')+'"';
+}
+
+function downloadFailureReport(){
+  if(!lastFailureReport.length){toast('لا يوجد تقرير فشل');return}
+  const header=['التاريخ','الملف','المسار','الحجم','الوجهة','السبب','رسالة الخطأ'];
+  const rows=[header,...lastFailureReport.map(r=>[
+    r.time,r.name,r.path,r.size,r.target,r.reason,r.error
+  ])];
+  const csv='\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='SendViaLocalNet-failure-report-'+new Date().toISOString().replace(/[:.]/g,'-')+'.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+let transferRunning=false;
+let transferCancelled=false;
+let transferPhase='idle'; // idle | primary | recovery
+let activeControllers=new Set();
+const targetHealth=new Map();
+
+function isTransientConnectionError(error){
+  const m=String(error||'').toLowerCase();
+  // "Load failed" on iPhone Safari is ambiguous: it can be a File Provider read
+  // failure, not a LAN outage. Verify target reachability before tripping the circuit.
+  return m.includes('مهلة') || m.includes('timeout') || m.includes('failed to fetch') || m.includes('network') || m.includes('load failed');
+}
+
+function isPermanentTransferError(error){
+  const m=String(error||'').toLowerCase();
+  return m.includes('destination_conflict') || m.includes('http 422') || m.includes('invalid_name') || m.includes('invalid path') ||
+         m.includes('invalid file') || m.includes('اسم') || m.includes('مسار غير مقبول');
+}
+
+function healthState(base){
+  if(!targetHealth.has(base))targetHealth.set(base,{failures:0,open:false,probe:null});
+  return targetHealth.get(base);
+}
+
+function markTargetSuccess(base){
+  const s=healthState(base);
+  s.failures=0;
+  s.open=false;
+}
+
+function markTargetFailure(base,error){
+  if(!isTransientConnectionError(error))return;
+  const s=healthState(base);
+  s.failures++;
+  if(s.failures>=3)s.open=true;
+}
+
+async function probeTarget(base){
+  const url=base ? base+'/upload' : '/api/info';
+  const controller=new AbortController();
+  activeControllers.add(controller);
+  const timer=setTimeout(()=>controller.abort(),5000);
+  try{
+    const r=await fetch(url,{method:'GET',cache:'no-store',signal:controller.signal});
+    return r.ok;
+  }catch(e){
+    return false;
+  }finally{
+    clearTimeout(timer);
+    activeControllers.delete(controller);
+  }
+}
+
+async function waitForTarget(base,targetName){
+  const s=healthState(base);
+  if(!s.open)return true;
+  if(s.probe)return s.probe;
+
+  s.probe=(async()=>{
+    while(!transferCancelled && s.open){
+      $('status').textContent='⏸️ تم إيقاف الإرسال مؤقتًا\nحدثت عدة مشاكل اتصال متتالية مع '+targetName+
+        '\nبانتظار عودة الاتصال... لن يتم اعتبار بقية الملفات فاشلة.';
+      if(await probeTarget(base)){
+        s.failures=0;
+        s.open=false;
+        toast('عاد الاتصال — تم استئناف الإرسال');
+        return true;
+      }
+      await new Promise(resolve=>setTimeout(resolve,2000));
+    }
+    return !transferCancelled;
+  })();
+
+  try{return await s.probe}
+  finally{s.probe=null}
+}
+
+function setSendingUi(active){
+  const btn=$('sendNowBtn'),cancel=$('cancelSendBtn');
+  if(btn){
+    btn.disabled=active;
+    btn.textContent=active?'⏳ الإرسال يعمل...':'🚀 إرسال الآن';
+  }
+  if(cancel)cancel.style.display=active?'block':'none';
+}
+
+function cancelCurrentTransfer(){
+  if(!transferRunning)return;
+  transferCancelled=true;
+  for(const controller of [...activeControllers]){
+    try{controller.abort()}catch(e){}
+  }
+  activeControllers.clear();
+  $('status').textContent='جارٍ إيقاف النقل بأمان... يمكنك إعادة الإرسال بعد انتهاء العمليات الحالية.';
+  toast('تم طلب إيقاف النقل');
+}
+
+async function fetchWithTimeout(url,options={},timeoutMs=90000){
+  const controller=new AbortController();
+  activeControllers.add(controller);
+  const external=options.signal;
+  let externalAbort;
+  if(external){
+    externalAbort=()=>controller.abort();
+    if(external.aborted)controller.abort();
+    else external.addEventListener('abort',externalAbort,{once:true});
+  }
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    const response=await fetch(url,{...options,signal:controller.signal});
+    return response;
+  }catch(e){
+    if(controller.signal.aborted){
+      if(transferCancelled)throw new Error('تم إيقاف النقل');
+      throw new Error('انتهت مهلة الاتصال');
+    }
+    throw e;
+  }finally{
+    clearTimeout(timer);
+    activeControllers.delete(controller);
+    if(external&&externalAbort)external.removeEventListener('abort',externalAbort);
+  }
+}
+
+async function getResumeState(base,file){
+  const rp=relPath(file);
+  const q=new URLSearchParams();
+  q.set('filename',file.name);
+  q.set('size',String(file.size));
+  if(rp&&rp!==file.name)q.set('relative',rp);
+  try{
+    const r=await fetchWithTimeout(base+'/api/resume-status?'+q.toString(),{cache:'no-store'},10000);
+    if(!r.ok)return null;
+    const d=await r.json();
+    return d&&d.ok?d:null;
+  }catch(e){
+    return null;
+  }
+}
+
+// XHR sends a File directly and exposes upload progress in Safari.
+// Timeout is based on inactivity, not the total duration of a healthy transfer.
+// Materialize a bounded slice once, rather than asking Safari to stream a
+// File Provider-backed Blob directly over XHR. FileReader can be aborted.
+function readChunkBuffer(slice){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    let settled=false;
+    const controller={abort:()=>reader.abort()};
+    function finish(error,value){
+      if(settled)return;settled=true;clearTimeout(timer);activeControllers.delete(controller);
+      if(error)reject(error);else resolve(value);
+    }
+    const timer=setTimeout(()=>{finish(new Error('Network: تعذر قراءة جزء الملف خلال 45 ثانية'));reader.abort();},45000);
+    reader.onload=()=>finish(null,reader.result);
+    reader.onerror=()=>finish(new Error('Network: تعذرت قراءة جزء الملف من الآيفون'));
+    reader.onabort=()=>finish(new Error('تم إلغاء قراءة الجزء'));
+    activeControllers.add(controller);
+    try{reader.readAsArrayBuffer(slice);}catch(e){finish(e);}
+  });
+}
+function uploadWithProgress(url,headers,body,onProgress=()=>{},onPhase=()=>{}){
+  const traced=url==='/upload'&&headers['X-Transfer-Offset']!==undefined;
+  const trace=traced?Array.from({length:32},()=>Math.floor(Math.random()*16).toString(16)).join(''):'';
+  if(trace)url+='?trace='+trace;
+  return new Promise((resolve,reject)=>{
+    if(transferCancelled){reject(new Error('تم إيقاف النقل'));return;}
+    const xhr=new XMLHttpRequest();
+    const chunked=headers['X-Transfer-Offset']!==undefined;
+    const idleMs=chunked?35000:45000;
+    const size=body.byteLength??body.size;
+    let timer,settled=false,lastLoaded=0,diagnosticTimer=null,polling=false;
+    const controller={abort:()=>xhr.abort()};
+    function finish(error,value){
+      if(settled)return;
+      settled=true;clearTimeout(timer);clearInterval(diagnosticTimer);activeControllers.delete(controller);
+      if(error)reject(error);else resolve(value);
+    }
+    async function pollReceiver(){
+      if(settled||polling||!trace)return;polling=true;
+      try{
+        const r=await fetchWithTimeout("/api/upload-state?id="+trace,{cache:"no-store"},3000);
+        const d=await r.json();if(settled||!d.ok)return;
+        if(d.phase==="response"&&d.status===200&&d.response?.ok===true){
+          finish(null,{ok:true,status:200,json:async()=>d.response,text:async()=>JSON.stringify(d.response)});
+          xhr.abort();return;
+        }
+        const names={request:"استلام الطلب",waiting_lock:"انتظار قفل الملف",opening:"فتح الملف",reading:"انتظار بيانات الشبكة",writing:"كتابة البيانات",closing:"إغلاق الملف",socket_closed:"انقطع اتصال الجزء",response:"إرسال الرد"};
+        onPhase("ويندوز: "+(names[d.phase]||d.phase)+" • "+Math.round((d.bytes_read||0)/1024)+" KB من الجزء"+(d.age_seconds!=null?" • "+d.age_seconds+" ث":""));
+      }catch(e){}finally{polling=false;}
+    }
+    function arm(awaitingAck=false){clearTimeout(timer);const ms=awaitingAck&&chunked?25000:idleMs;timer=setTimeout(()=>{
+      finish(new Error('Network: '+(awaitingAck?'لم يصل تأكيد الكمبيوتر':'توقف إرسال البيانات')+' خلال '+(ms/1000)+' ثانية'));xhr.abort();
+    },ms);}
+    xhr.open('POST',url,true);
+    for(const [key,value] of Object.entries(headers))xhr.setRequestHeader(key,value);
+    xhr.upload.onprogress=e=>{const n=Math.min(size,e.loaded);if(n>lastLoaded){lastLoaded=n;arm();onProgress(n);}};
+    xhr.upload.onload=()=>{arm(true);onProgress(size);onPhase('انتظار تأكيد الكمبيوتر');if(trace&&!diagnosticTimer)diagnosticTimer=setInterval(pollReceiver,3000);};
+    xhr.onload=()=>finish(null,{ok:xhr.status>=200&&xhr.status<300,status:xhr.status,
+      json:async()=>JSON.parse(xhr.responseText),text:async()=>xhr.responseText});
+    xhr.onerror=()=>finish(new Error('Network: Load failed'));
+    xhr.onabort=()=>finish(new Error(transferCancelled?'تم إيقاف النقل':'Network: upload aborted'));
+    activeControllers.add(controller);arm();
+    try{onPhase('إرسال البيانات');xhr.send(body);}catch(e){finish(e);}
+  });
+}
+
+async function postRawLegacy(url,file,onProgress=()=>{}){
+  const headers={
+    'Content-Type':'application/octet-stream',
+    'X-File-Name':encodeURIComponent(file.name),
+    'X-File-Size':String(file.size),
+    'X-Conflict-Policy':'skip'
+  };
+  const rp=relPath(file);
+  if(rp&&rp!==file.name)headers['X-Relative-Path']=encodeURIComponent(rp);
+  let lastError='';
+  const maxAttempts=transferPhase==='recovery'?3:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt++){
+    if(transferCancelled)throw new Error('تم إيقاف النقل');
+    try{
+      onProgress(0);
+      const r=await uploadWithProgress(url,headers,file,onProgress);
+      if(r.ok){
+        if(url==='/upload'){
+          const result=await r.json();
+          recordWindowsRename(file,result);
+          if(result.skipped===true)return 'existing';
+          if(result.completed!==true||Number(result.received)!==file.size)throw new Error('Network: invalid receiver acknowledgement');
+        }else{
+          try{recordWindowsRename(file,await r.json())}catch(e){}
+        }
+        return true;
+      }
+      let detail='';
+      try{detail=(await r.text()).trim()}catch(e){}
+      lastError='HTTP '+r.status+(detail?' — '+detail:'');
+    }catch(e){
+      lastError=e&&e.message?e.message:String(e);
+    }
+    await new Promise(resolve=>setTimeout(resolve,500*attempt));
+  }
+  throw new Error(lastError||(transferPhase==='recovery'?'تعذر الإرسال بعد محاولات الاستعادة':'تعثر الإرسال في المرور الأول'));
+}
+
+// Sequential adaptive chunks retain the existing receiver protocol. No concurrent
+// writes to the same partial file. Small files still use a single request.
+function nextChunkSize(current,bytes,elapsedMs,failed=false){
+  const MB=1024*1024,min=4*MB,max=64*MB;
+  if(failed)return Math.max(min,Math.floor(current/2/MB)*MB);
+  if(bytes<current)return current;
+  const rate=bytes/Math.max(0.25,elapsedMs/1000);
+  // Target about 8 seconds per successful request, bounded to avoid churn.
+  const desired=Math.max(min,Math.min(max,Math.round(rate*8/MB)*MB));
+  return Math.max(min,Math.min(max,Math.max(current/2,Math.min(current*2,desired))));
+}
+
+async function postRaw(base,file,onProgress=()=>{}){
+  // Keep small files on the fast path. Reduce pressure on iPhone Safari.
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);
+  const bufferedIOS=isIOS&&!base;
+  const maxChunk=bufferedIOS?8*1024*1024:64*1024*1024;
+  let chunkSize=(bufferedIOS?4:isIOS?8:50)*1024*1024;
+  const fastThreshold=64*1024*1024;
+  const rp=relPath(file);
+  let state=null;
+  // Avoid retransmitting large existing files; in recovery, check partial
+  // data before even attempting a legacy upload. Tiny new files retain one POST.
+  if(!base&&(file.size>=8*1024*1024||transferPhase==='recovery')){
+    state=await getResumeState(base,file);
+    if(state?.completed)return 'existing';
+    if(!state&&transferCancelled)throw new Error('تم إيقاف النقل');
+  }
+
+  // Thousands of small files are much faster with one POST and retry,
+  // avoiding 2-3 resume-status requests for every tiny file.
+  if(file.size<fastThreshold&&!(state&&Number(state.offset)>0)){
+    try{return await postRawLegacy(base+'/upload',file,onProgress);}
+    catch(e){if(transferCancelled||isPermanentTransferError(e.message)||file.size===0||base)throw e;}
+    // On failure, resume the partial data already saved by Windows.
+  }
+
+  state=await getResumeState(base,file);
+
+  // Older receiver: keep backward compatibility.
+  if(!state){
+    if(!base)throw new Error('Network: تعذر التحقق من حالة الاستكمال على الكمبيوتر');
+    return postRawLegacy(base+'/upload',file,onProgress);
+  }
+  if(state.completed)return 'existing';
+
+  let offset=Number(state.offset||0);
+  if(!Number.isSafeInteger(offset)||offset<0||offset>file.size)throw new Error('Network: invalid receiver offset');
+
+  // A complete .part may still need a final zero-byte commit.
+  while(true){
+    onProgress(offset,{confirmed:true,baseline:true});
+    let advanced=false;
+    let lastError='';
+
+    const maxChunkAttempts=transferPhase==='recovery'?4:2;
+    for(let attempt=1;attempt<=maxChunkAttempts&&!advanced;attempt++){
+      if(transferCancelled)throw new Error('تم إيقاف النقل');
+      const end=Math.min(file.size,offset+chunkSize);
+      const body=file.slice(offset,end);
+      onProgress(offset,{confirmed:true,baseline:true});
+      const headers={
+        'Content-Type':'application/octet-stream',
+        'X-File-Name':encodeURIComponent(file.name),
+        'X-File-Size':String(file.size),
+        'X-Transfer-Offset':String(offset),
+        'X-Conflict-Policy':'skip'
+      };
+      if(rp&&rp!==file.name)headers['X-Relative-Path']=encodeURIComponent(rp);
+
+      try{
+        const start=offset, chunkStarted=Date.now();
+        let payload=body;
+        if(bufferedIOS){
+          onProgress(start,{confirmed:true,baseline:true,phase:'قراءة جزء الملف من الآيفون'});
+          payload=await readChunkBuffer(body);
+          if(payload.byteLength!==end-start)throw new Error('Network: حجم الجزء المقروء غير مطابق');
+          if(transferCancelled)throw new Error('تم إيقاف النقل');
+        }
+        const r=await uploadWithProgress(base+'/upload',headers,payload,n=>onProgress(start+n),phase=>onProgress(start,{phase,phaseOnly:true}));
+        if(r.ok){
+          const result=await r.json();
+          recordWindowsRename(file,result);
+          const confirmed=Number(result.received);
+          if(result.completed===true&&confirmed===file.size){onProgress(confirmed,{confirmed:true});return result.skipped===true?'existing':true;}
+          if(Number.isSafeInteger(confirmed)&&confirmed>offset&&confirmed<=end){
+            offset=confirmed;
+            onProgress(offset,{confirmed:true});
+            chunkSize=Math.min(maxChunk,nextChunkSize(chunkSize,confirmed-start,Date.now()-chunkStarted));
+            advanced=true;
+            break;
+          }
+          throw new Error('Network: invalid receiver acknowledgement');
+        }
+        let detail='';
+        try{detail=(await r.text()).trim()}catch(e){}
+        lastError='HTTP '+r.status+(detail?' — '+detail:'');
+      }catch(e){
+        lastError=e&&e.message?e.message:String(e);
+      }
+
+      if(transferCancelled||isPermanentTransferError(lastError))throw new Error(lastError);
+      onProgress(offset,{phase:'التحقق من الجزء المحفوظ على الكمبيوتر',phaseOnly:true});
+      const refreshed=await getResumeState(base,file);
+      if(refreshed&&refreshed.completed)return 'existing';
+      if(refreshed){
+        const remoteOffset=Number(refreshed.offset||0);
+        if(!Number.isSafeInteger(remoteOffset)||remoteOffset<offset||remoteOffset>end)throw new Error('Network: invalid resume offset');
+        if(remoteOffset!==offset){
+          offset=remoteOffset;
+          onProgress(offset,{confirmed:true,baseline:true});
+          chunkSize=nextChunkSize(chunkSize,0,0,true);
+          advanced=true;
+          break;
+        }
+      }
+
+      // Rebuild a smaller slice immediately on the next attempt.
+      chunkSize=nextChunkSize(chunkSize,0,0,true);
+      await new Promise(resolve=>setTimeout(resolve,500*attempt));
+    }
+
+    if(!advanced)throw new Error(lastError||'تعذر استكمال الملف بعد 3 محاولات');
+
+    // Never advance beyond the receiver-confirmed offset after an interruption.
+  }
+}
+
+// Compare all destinations, including paths repaired for Windows, before any upload.
+function missingSelectionPlan(rows){
+  const keys=new Map(),collisions=new Set();
+  for(let i=0;i<rows.length;i++){
+    const key=rows[i].key;if(typeof key!=='string'||!key)continue;
+    if(keys.has(key)){collisions.add(i);collisions.add(keys.get(key));}
+    else keys.set(key,i);
+  }
+  for(const [key,i] of keys){
+    let p=key;
+    while(p.includes('/')){p=p.slice(0,p.lastIndexOf('/'));if(keys.has(p)){collisions.add(i);collisions.add(keys.get(p));}}
+  }
+  const plan={missing:[],partial:[],existing:[],blocked:[]};
+  rows.forEach((row,i)=>{
+    if(collisions.has(i))plan.blocked.push(i);
+    else if(row.status==='missing')plan.missing.push(i);
+    else if(row.status==='partial')plan.partial.push(i);
+    else if(row.status==='existing_unverified')plan.existing.push(i);
+    else plan.blocked.push(i);
+  });
+  return plan;
+}
+async function sendMissingOnly(){
+  if(transferRunning)return;
+  if(!files.length){toast('اختر الملفات أو المجلدات أولاً');return;}
+  if(selected.size!==1||!selected.has('windows')){toast('حدد هذا الكمبيوتر وحده أولاً');return;}
+  transferRunning=true;transferCancelled=false;setSendingUi(true);
+  const selection=[...files],rows=[];
+  lastComparison=null;
+  let tasks=null;
+  try{
+    await keepScreenAwake();
+    for(let i=0;i<selection.length;i+=40){
+      if(transferCancelled)throw new Error('تم إيقاف الفحص');
+      $('status').textContent='فحص الملفات على الكمبيوتر دون إرسالها: '+i+' / '+selection.length;
+      const batch=selection.slice(i,i+40).map(f=>({name:f.name,path:relPath(f),bytes:f.size}));
+      const r=await fetchWithTimeout('/api/compare-selection',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files:batch})},30000);
+      if(!r.ok)throw new Error('تعذر فحص الملفات: HTTP '+r.status);
+      const d=await r.json();
+      if(!d.ok||!Array.isArray(d.results)||d.results.length!==batch.length)throw new Error('رد فحص غير مكتمل');
+      rows.push(...d.results);
+    }
+    if(transferCancelled)throw new Error('تم إيقاف الفحص');
+    const plan=missingSelectionPlan(rows);
+    const blocked=new Set(plan.blocked);
+    lastComparison={generated_at:new Date().toISOString(),count:selection.length,files:selection.map((f,i)=>({path:relPath(f),bytes:f.size,...rows[i],blocked:blocked.has(i)}))};
+    const summary='غير موجود: '+plan.missing.length+' | أجزاء محفوظة: '+plan.partial.length+' | موجود بالحجم نفسه (غير متحقق): '+plan.existing.length+' | تعارض أو خطأ: '+plan.blocked.length;
+    $('status').textContent=summary;
+    const candidates=[...plan.missing,...plan.partial];
+    if(!candidates.length){toast('لا توجد ملفات جديدة قابلة للإرسال');return;}
+    const bytes=plan.missing.reduce((n,i)=>n+selection[i].size,0)+plan.partial.reduce((n,i)=>n+Math.max(0,selection[i].size-(rows[i].stored_bytes||0)),0);
+    if(!confirm(summary+'\nالمتبقي التقريبي: '+fmt(bytes)+'\nلن يتم استبدال الملفات الموجودة. سيتم استكمال الأجزاء المحفوظة دون تحقق من محتواها. هل تريد إرسال الناقص؟'))return;
+    tasks=candidates.map(i=>{const f=selection[i];return {name:f.name,path:relPath(f),size:f.size,target:'Windows',healthBase:'',run:progress=>postRaw('',f,progress)};});
+  }catch(e){$('status').textContent='لم يبدأ الإرسال: '+(e.message||e);}
+  finally{await releaseScreenAwake();transferRunning=false;setSendingUi(false);}
+  if(tasks&&!transferCancelled)await sendFiles(tasks);
+}
+let previousFailedTasks=[];
+function retryFailedTransfers(){if(!transferRunning&&previousFailedTasks.length)sendFiles([...previousFailedTasks]);}
+async function sendFiles(retryTasks=null){
+  if(transferRunning){
+    toast('الإرسال يعمل بالفعل — لا حاجة للضغط مرة أخرى');
+    return;
+  }
+  if(!retryTasks&&!selected.size){toast('حدد جهازًا واحدًا على الأقل');return}
+  if(!retryTasks&&!files.length){toast('اختر ملفًا واحدًا على الأقل');return}
+  if(!retryTasks&&selected.has('windows')){const conflict=findSelectionConflict(files);if(conflict){$('status').textContent='تعارض أسماء الملفات في ويندوز؛ أزل أحد الملفين أو أرسلهما في مجلد استقبال مختلف:\n'+conflict.join('\n');toast('تعارض في مسارات الحفظ');return;}}
+  transferRunning=true;
+  $('retryFailedBtn').style.display='none';
+  previousFailedTasks=[];
+  transferCancelled=false;
+  transferPhase='primary';
+  targetHealth.clear();
+  lastFailureReport=[];
+  lastTransferReport=null;
+  renamedForWindows=[];
+  unverifiedExisting=[];
+  showTransferReportButton();
+  renderFailureReport([]);
+  setSendingUi(true);
+  if(transferMode==='move'){
+    toast('سيتم النسخ فقط؛ Safari لا يسمح بحذف الأصل تلقائيًا');
+  }
+
+  await keepScreenAwake();
+  const direct=[...selected].filter(k=>k.startsWith('direct:')).map(k=>k.slice(7));
+  const hub=[...selected].filter(k=>k.startsWith('hub:')).map(k=>k.slice(4));
+  const toWindows=selected.has('windows');
+
+  const tasks=retryTasks||[];
+  if(!retryTasks)for(const file of files){
+    if(toWindows)tasks.push({name:file.name,path:relPath(file),size:file.size,target:'Windows',healthBase:'',run:progress=>postRaw('',file,progress)});
+    for(const ip of direct)tasks.push({name:file.name,path:relPath(file),size:file.size,target:ip,healthBase:'http://'+ip+':5051',run:progress=>postRaw('http://'+ip+':5051',file,progress)});
+    if(hub.length){
+      tasks.push({name:file.name,path:relPath(file),size:file.size,target:'Hub',healthBase:'',run:async()=>{
+        const sender=encodeURIComponent(localStorage.getItem(NAME_KEY)||'جهاز ويب');
+        const url='/api/hub-upload?recipients='+encodeURIComponent(hub.join(','))+'&filename='+encodeURIComponent(file.name)+'&sender_name='+sender;
+        let lastError='';
+        const maxHubAttempts=transferPhase==='recovery'?3:1;
+        for(let attempt=1;attempt<=maxHubAttempts;attempt++){
+          try{
+            const rr=await fetchWithTimeout(url,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file},120000);
+            if(rr.ok)return true;
+            lastError='HTTP '+rr.status;
+          }catch(e){lastError=e&&e.message?e.message:String(e)}
+          await new Promise(resolve=>setTimeout(resolve,400*attempt));
+        }
+        throw new Error(lastError||'فشل الرفع');
+      }});
+    }
+  }
+
+  const total=tasks.length;
+  lastSenderRun={started_at:new Date().toISOString(),finished_at:null,cancelled:false,files:[]};
+  const runRows=new Map(tasks.map(t=>[t,{path:t.path,bytes:t.size,target:t.target,status:'not_attempted',confirmed_bytes:0}]));
+  let next=0,done=0,ok=0,fail=0;
+  let bytesDone=0, existingBytes=0;
+  const totalBytes=tasks.reduce((sum,t)=>sum+t.size,0);
+  const started=Date.now();
+  const activeBytes=new Map(),confirmedBytes=new Map(),lastOffsets=new Map();
+  let lastDraw=0,wireBytes=0,sampledWire=0,sampledAt=Date.now(),speed=0,currentName='',currentPhase='';
+  const live=$('liveTransfer'),dock=$('transferDock');
+  live.style.display='block';live.textContent='جارٍ تجهيز الاتصال والملفات…';
+  dock.hidden=false;document.body.classList.add('transferActive');
+  function drawLive(force=false){
+    const now=Date.now();if(!force&&now-lastDraw<250)return;lastDraw=now;
+    const dt=(now-sampledAt)/1000;
+    if(dt>=1){speed=(wireBytes-sampledWire)/dt;sampledWire=wireBytes;sampledAt=now;}
+    const sent=Math.min(totalBytes,bytesDone+existingBytes+[...activeBytes.values()].reduce((a,b)=>a+b,0));
+    const confirmed=Math.min(totalBytes,bytesDone+[...confirmedBytes.values()].reduce((a,b)=>a+b,0));
+    const percent=totalBytes?100*sent/totalBytes:100*(ok+unverifiedExisting.length)/Math.max(1,total);
+    const remain=Math.max(0,totalBytes-sent);
+    const eta=speed>0?Math.ceil(remain/speed):null;
+    const etaText=eta===null?'—':Math.floor(eta/60)+' د '+(eta%60)+' ث';
+    $('dockFile').textContent=currentName||'جارٍ تجهيز النقل';
+    $('dockMetrics').textContent=percent.toFixed(1)+'% • '+fmt(sent)+' / '+fmt(totalBytes)+'\nالسرعة الحالية: '+fmt(speed)+'/s • المتبقي التقريبي: '+etaText+'\nمحفوظ مؤكد: '+fmt(confirmed)+' • نجح '+ok+' • فشل '+fail+(unverifiedExisting.length?' • موجود سابقًا '+unverifiedExisting.length:'');
+    $('dockProgress').style.width=percent+'%';
+    if(currentPhase)$('dockMetrics').textContent+='\nالمرحلة: '+currentPhase;
+    live.textContent=$('dockMetrics').textContent;
+  }
+  function liveProgress(task,n,meta={}){
+    if(meta.phase)currentPhase=meta.phase;
+    if(meta.phaseOnly){currentName=task.name;drawLive(true);return;}
+    n=Math.max(0,Math.min(task.size,n));
+    const last=lastOffsets.get(task)||0;
+    if(!meta.baseline&&n>last)wireBytes+=n-last;
+    lastOffsets.set(task,n);activeBytes.set(task,n);
+    if(meta.confirmed){confirmedBytes.set(task,n);const row=runRows.get(task);if(row)row.confirmed_bytes=n;}
+    currentName=task.name;drawLive();
+  }
+  const liveTimer=setInterval(()=>drawLive(true),1000);
+  function markCompleted(task,result){
+    activeBytes.delete(task);confirmedBytes.delete(task);lastOffsets.delete(task);
+    const row=runRows.get(task);if(row){row.status=result==='existing'?'existing_unverified':'completed_acknowledged';row.confirmed_bytes=result==='existing'?0:task.size;}
+    if(result==='existing'){unverifiedExisting.push(task.path+' → '+task.target);existingBytes+=task.size;}
+    else {ok++;bytesDone+=task.size;}
+  }
+  function stats(){
+    const seconds=Math.max(1,(Date.now()-started)/1000);
+    return '\nمنقول حديثًا: '+fmt(bytesDone)+' / '+fmt(totalBytes)+' • متوسط '+fmt(bytesDone/seconds)+'/s'+
+      (unverifiedExisting.length?'\nموجود سابقًا ويحتاج تحققًا: '+unverifiedExisting.length:'');
+  }
+  const failed=[];
+  const retryQueue=[];
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const workerCount=Math.min(isIOS?3:6,Math.max(1,total));
+  function snapshot(phase,cancelled=false){return makeTransferReport({total,done,ok,fail,retryQueue,phase,cancelled,totalBytes,bytesDone,existingBytes,elapsedSeconds:Math.round((Date.now()-started)/1000),workers:workerCount});}
+  $('progress').style.width='0%';
+  $('status').textContent='وضع Turbo يعمل ⚡\n'+workerCount+' عمليات بالتوازي.\nأي ملف يتعثر سيعاد إرساله تلقائيًا في مرحلة استعادة هادئة.';
+
+  async function worker(){
+    while(true){
+      if(transferCancelled)return;
+      const index=next++;
+      if(index>=total)return;
+      const task=tasks[index];
+
+      const healthy=await waitForTarget(task.healthBase||'',task.target||'الجهاز');
+      if(!healthy||transferCancelled)return;
+
+      try{
+        runRows.get(task).status='attempted';
+        const result=await task.run((n,meta)=>liveProgress(task,n,meta));
+        markTargetSuccess(task.healthBase||'');
+        markCompleted(task,result);
+      }catch(e){
+        activeBytes.delete(task);confirmedBytes.delete(task);lastOffsets.delete(task);
+        const error=e&&e.message?e.message:String(e);
+        const row=runRows.get(task);row.status=isPermanentTransferError(error)?'failed':'retry_pending';row.error=error;
+
+        if(isPermanentTransferError(error)){
+          fail++;
+          previousFailedTasks.push(task);
+          failed.push(task.name+' — '+error);
+          lastFailureReport.push({
+            time:new Date().toLocaleString(),
+            name:task.name,
+            path:task.path||task.name,
+            size:task.size||0,
+            target:task.target||'غير معروف',
+            reason:classifyFailure(error),
+            error
+          });
+        }else{
+          let targetActuallyDown=false;
+          if(isTransientConnectionError(error)){
+            targetActuallyDown=!(await probeTarget(task.healthBase||''));
+            if(targetActuallyDown)markTargetFailure(task.healthBase||'',error);
+            else markTargetSuccess(task.healthBase||'');
+          }
+          retryQueue.push({
+            task,
+            error:(/load failed/i.test(error)&&!targetActuallyDown)
+              ? error+' — الجهاز المستقبل متصل؛ الاحتمال الأكبر تعذر قراءة الملف من File Provider'
+              : error
+          });
+        }
+      }
+      done++;
+      lastTransferReport=snapshot(transferPhase);
+      showTransferReportButton();
+      $('progress').style.width=(totalBytes?Math.min(100,100*(bytesDone+existingBytes)/totalBytes):100*(ok+unverifiedExisting.length)/Math.max(1,total)).toFixed(1)+'%';
+
+      const circuitOpen=[...targetHealth.values()].some(s=>s.open);
+      $('status').textContent=circuitOpen
+        ? '⏸️ تم اكتشاف مشكلة اتصال متكررة. سيتم اختبار الاتصال قبل إرسال ملفات جديدة.'
+        : 'وضع Turbo ⚡\nتمت معالجة '+done+' من '+total+'\nنجح: '+ok+' | متعثر مؤقتًا: '+retryQueue.length+' | فشل نهائي: '+fail+
+          (retryQueue.length?'\nسيُعاد إرسال المتعثر تلقائيًا بعد المرور الأول.':'')+stats();
+    }
+  }
+
+  try{
+    await Promise.all(Array.from({length:workerCount},()=>worker()));
+
+    // Recovery pass: transient Safari/LAN timeouts are common with thousands of files.
+    // Retry queued items one-by-one to reduce network/socket pressure and only then
+    // count them as final failures.
+    if(!transferCancelled && retryQueue.length){
+      transferPhase='recovery';
+      const recovery=[...retryQueue];
+      for(let i=0;i<recovery.length;i++){
+        if(transferCancelled)break;
+        const entry=recovery[i],task=entry.task;
+        $('status').textContent='مرحلة الاستعادة 🔄\nإعادة محاولة '+(i+1)+' من '+recovery.length+
+          '\nالملف: '+task.name+'\nنجح حتى الآن: '+ok+' | فشل نهائي: '+fail;
+        const healthy=await waitForTarget(task.healthBase||'',task.target||'الجهاز');
+        if(!healthy||transferCancelled)break;
+        try{
+          runRows.get(task).status='attempted';
+          const result=await task.run((n,meta)=>liveProgress(task,n,meta));
+          markTargetSuccess(task.healthBase||'');
+          markCompleted(task,result);
+        }catch(e){
+          activeBytes.delete(task);confirmedBytes.delete(task);lastOffsets.delete(task);
+          fail++;
+          previousFailedTasks.push(task);
+          let error=e&&e.message?e.message:String(e);
+          const row=runRows.get(task);row.status='failed';row.error=error;
+          if(isTransientConnectionError(error)){
+            const targetActuallyDown=!(await probeTarget(task.healthBase||''));
+            if(targetActuallyDown)markTargetFailure(task.healthBase||'',error);
+            else{
+              markTargetSuccess(task.healthBase||'');
+              if(/load failed/i.test(error)){
+                error += ' — الجهاز المستقبل متصل؛ الاحتمال الأكبر تعذر قراءة الملف من File Provider';
+              }
+            }
+          }
+          failed.push(task.name+' — '+error);
+          lastFailureReport.push({
+            time:new Date().toLocaleString(),
+            name:task.name,
+            path:task.path||task.name,
+            size:task.size||0,
+            target:task.target||'غير معروف',
+            reason:classifyFailure(error),
+            error
+          });
+        }
+        retryQueue.shift();
+        $('progress').style.width=(totalBytes?Math.min(100,100*(bytesDone+existingBytes)/totalBytes):100*(ok+unverifiedExisting.length)/Math.max(1,total)).toFixed(1)+'%';
+        lastTransferReport=snapshot(transferPhase);
+        showTransferReportButton();
+      }
+    }
+  }catch(e){
+    const error=e&&e.message?e.message:String(e);
+    failed.push(error);
+    lastFailureReport.push({
+      time:new Date().toLocaleString(),
+      name:'عملية النقل',
+      path:'',
+      size:0,
+      target:'عام',
+      reason:classifyFailure(error),
+      error
+    });
+  }finally{
+    for(const controller of [...activeControllers]){try{controller.abort()}catch(e){}}
+    activeControllers.clear();
+    await releaseScreenAwake();
+    lastSenderRun.files=[...runRows.values()];lastSenderRun.finished_at=new Date().toISOString();lastSenderRun.cancelled=transferCancelled;
+    transferRunning=false;
+    transferPhase='idle';
+    setSendingUi(false);
+    clearInterval(liveTimer);dock.hidden=true;document.body.classList.remove('transferActive');
+    $('retryFailedBtn').style.display=previousFailedTasks.length?'block':'none';
+    live.textContent='الحجم المؤكد حديثًا: '+fmt(bytesDone)+' / '+fmt(totalBytes);
+  }
+
+  lastTransferReport=snapshot(transferCancelled?'cancelled':'completed',transferCancelled);
+  showTransferReportButton();
+
+  if(transferCancelled){
+    if(!lastFailureReport.length){
+      lastFailureReport.push({
+        time:new Date().toLocaleString(),
+        name:'عملية النقل',
+        path:'',
+        size:0,
+        target:'عام',
+        reason:'تم إيقاف النقل يدويًا',
+        error:'تم إيقاف النقل قبل اكتمال جميع الملفات'
+      });
+    }
+    renderFailureReport(lastFailureReport);
+    $('status').textContent='تم إيقاف النقل. الملفات المكتملة محفوظة، وعند إعادة الإرسال سيستكمل ما يمكن استكماله.';
+    toast('تم إيقاف النقل');
+  }else{
+    renderFailureReport(lastFailureReport);
+    $('status').textContent='انتهى الإرسال.\nنجح: '+ok+'\nفشل: '+fail+(failed.length?'\n\nآخر الملفات الفاشلة:\n'+failed.slice(-8).join('\n'):'');
+    $('status').textContent+=stats();
+    if(ok+fail+unverifiedExisting.length!==total){
+      $('status').textContent+='\n⚠️ لم تتم معالجة جميع الملفات: '+(total-ok-fail-unverifiedExisting.length)+' — أعد المحاولة.';
+      toast('النقل غير مكتمل');
+    }else if(unverifiedExisting.length){
+      $('status').textContent+='\n⚠️ الملفات الموجودة سابقًا لم تُقارن محتوياتها؛ لا تحذف الأصل قبل التحقق منها.';
+      toast('انتهى مع ملفات تحتاج التحقق');
+    }else if(transferMode==='move'&&fail===0&&ok===total){
+      $('status').textContent+='\nتم النسخ. تحقق من الملفات على الكمبيوتر قبل حذف الأصل يدويًا من Files.';
+      toast('اكتمل النسخ — تحقق قبل حذف الأصل');
+    }else toast(fail?'انتهى مع بعض الأخطاء':'تم الإرسال بنجاح');
+  }
+}
+
+async function loadInbox(){try{const r=await fetch('/api/inbox/'+encodeURIComponent(myId));const d=await r.json(),arr=d.files||[];$('inboxCount').textContent=arr.length;$('inbox').innerHTML=arr.length?arr.map(f=>`<div class="incoming"><div class="ico">📥</div><div style="min-width:0"><div class="name">${esc(f.filename)}</div><div class="sub">من ${esc(f.sender_name)} • ${fmt(f.size)}</div></div><a class="download" href="/api/download/${encodeURIComponent(f.id)}/${encodeURIComponent(myId)}" onclick="setTimeout(loadInbox,1500)">تنزيل</a></div>`).join(''):'<div class="empty">لا توجد ملفات واردة حاليًا.</div>'}catch{$('inbox').innerHTML='<div class="empty">تعذر تحميل الملفات الواردة.</div>'}}function showTab(t){for(const n of ['send','receive','help']){$(n+'Panel').classList.toggle('active',n===t);$(n+'Tab').classList.toggle('active',n===t)}if(t==='receive')loadInbox()}$('singleInput').addEventListener('change',e=>addFiles([...e.target.files]));$('fileInput').addEventListener('change',e=>addFiles([...e.target.files]));$('folderInput').addEventListener('change',e=>addFolderFiles([...e.target.files]));const dz=$('dropZone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));loadLocal();register();loadInbox();setInterval(()=>{heartbeat();if(!transferRunning){loadHubDevices();loadInbox()}},5000);const UI_VERSION=$('appVersion').textContent.trim().replace(/^v/,'');
+let checkingVersion=false;
+async function clearAppCaches(){
+  if('caches' in window){try{const keys=await caches.keys();await Promise.all(keys.filter(k=>/svln|send.?via.?local.?net/i.test(k)).map(k=>caches.delete(k)));}catch(e){}}
+}
+async function verifyHostVersion(manual=false){
+  if(transferRunning||checkingVersion)return;
+  checkingVersion=true;
+  try{
+    const response=await fetchWithTimeout('/api/info?fresh='+Date.now(),{cache:'no-store'},10000);
+    if(!response.ok)throw new Error('version check failed');
+    const data=await response.json(),version=String(data.version||'');
+    if(!/^\d+\.\d+\.\d+$/.test(version))throw new Error('invalid version');
+    if(transferRunning)return;
+    if(version!==UI_VERSION){
+      $('versionStatus').textContent='نسخة الكمبيوتر '+version+' — يلزم تحديث الصفحة';
+      if(!manual&&files.length)return;
+    }else $('versionStatus').textContent='إصدار الكمبيوتر مطابق: '+version;
+    if(manual||version!==UI_VERSION){
+      if(files.length&&!confirm('سيتم تحديث الصفحة؛ ستحتاج إلى إعادة اختيار الملفات. هل تريد المتابعة؟'))return;
+      await clearAppCaches();
+      if(transferRunning)return;
+      const url=new URL('/',location.origin);url.searchParams.set('v',version);url.searchParams.set('fresh',String(Date.now()));
+      location.replace(url.href);
+    }
+  }catch(e){$('versionStatus').textContent='تعذر التحقق من إصدار الكمبيوتر';}
+  finally{checkingVersion=false;}
+}
+function refreshAppVersion(){if(transferRunning){toast('لا يمكن تحديث الصفحة أثناء النقل');return;}verifyHostVersion(true);}
+clearAppCaches();
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js?v='+encodeURIComponent(UI_VERSION),{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+}
+verifyHostVersion();
+setInterval(()=>{if(!transferRunning&&!document.hidden)verifyHostVersion();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!transferRunning)verifyHostVersion();});
+window.addEventListener('pageshow',()=>{if(!transferRunning)verifyHostVersion();});
 </script>
 </body>
 </html>
