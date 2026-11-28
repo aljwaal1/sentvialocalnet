@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.23"
+APP_VERSION = "2.1.24"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -636,7 +636,7 @@ class TransferHandler(BaseHTTPRequestHandler):
 
     def _handle_direct_upload(self) -> None:
         # Serialize writes for the same destination; bound idle sockets.
-        self.connection.settimeout(60)
+        self.connection.settimeout(90)
         try:
             raw_name = self.headers.get("X-File-Name", "")
             filename = urllib.parse.unquote(raw_name) if raw_name else f"received_{int(time.time())}.bin"
@@ -722,7 +722,7 @@ class TransferHandler(BaseHTTPRequestHandler):
             remaining = length
             with temp.open(mode) as output:
                 while remaining > 0:
-                    chunk = self.rfile.read(min(BUFFER_SIZE, remaining))
+                    chunk = self.rfile.read1(min(BUFFER_SIZE, remaining))
                     if not chunk:
                         raise IOError("انقطع الإرسال")
                     output.write(chunk)
