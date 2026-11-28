@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="app">
-<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="badge">v2.1.16</span><div class="online" id="onlineState">● متصل</div></div></nav>
+<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="badge">v2.1.17</span><div class="online" id="onlineState">● متصل</div></div></nav>
 <section class="hero"><h1>إرسال ⇄ استقبال باتجاهين</h1><p>انقل الملفات في الاتجاهين بين iPhone وWindows وAndroid داخل نفس شبكة Wi‑Fi.</p><div class="stats"><div class="stat"><b id="targetCount">0</b><span>جهاز محدد</span></div><div class="stat"><b id="fileCount">0</b><span>ملف مختار</span></div><div class="stat"><b id="inboxCount">0</b><span>ملف وارد</span></div></div></section>
 <div class="grid">
 <section class="card"><div class="head"><h2>إعداد الجهاز</h2><span class="badge">يحفظ محليًا</span></div><label>اسم هذا الجهاز</label><input id="myName" placeholder="مثال: آيفون أسامة"><label>نوع الجهاز</label><select id="myType"><option value="iphone">🍎 آيفون / آيباد</option><option value="android">🤖 أندرويد</option><option value="laptop">💻 لابتوب</option><option value="web">🌐 متصفح</option></select><button class="btn primary full" style="margin-top:10px" onclick="saveIdentity()">حفظ وتفعيل الجهاز</button><div class="install" style="margin-top:12px"><b>تثبيت على الآيفون:</b> افتح قائمة المشاركة في Safari ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>. ستظهر الأداة بأيقونة وتفتح كأنها تطبيق.</div><div class="head" style="margin-top:16px"><h2>الأجهزة المستهدفة</h2><button class="btn soft" onclick="selectAll()">تحديد الكل</button></div><div id="deviceList" class="devices"></div><div class="head" style="margin-top:16px"><h2>إضافة Android مباشر</h2><span class="badge">IP اختياري</span></div><div class="row"><input id="directName" placeholder="اسم الجهاز"><input id="directIp" inputmode="decimal" placeholder="192.168.1.20"></div><button class="btn soft full" style="margin-top:8px" onclick="saveDirectDevice()">+ حفظ الجهاز</button></section>
@@ -28,7 +28,7 @@
   <button id="copyModeBtn" class="btn primary" onclick="setTransferMode('copy')">📋 نسخ</button>
   <button id="moveModeBtn" class="btn soft" onclick="setTransferMode('move')">➡️ نقل</button>
 </div>
-<div id="moveModeNote" class="install" style="display:none;margin-bottom:10px"><b>النقل الحقيقي:</b> Safari/PWA لا يعطي الصفحة صلاحية حذف الملف الأصلي من On My iPhone بعد الإرسال. لذلك لن نحذف أي ملف من المتصفح تلقائيًا. استخدم نسخة iPhone Native إذا أردت حذف الأصل بعد نجاح النقل.</div>
+<div id="moveModeNote" class="install" style="display:none;margin-bottom:10px"><b>نقل آمن:</b> سنرسل نسخة إلى الكمبيوتر أولًا. بعد التحقق من الملفات احذف الأصل يدويًا من Files. لا يستطيع Safari حذف الملفات الأصلية تلقائيًا. النسخ العادي يبقي الأصل.</div>
 <div id="dropZone" class="drop"><div class="cloud">☁️</div><h3>ماذا تريد أن ترسل؟</h3><p>اختر ملفًا أو ملفات، أو أضف مجلدًا كاملًا. يمكنك الضغط على «إضافة مجلد» أكثر من مرة لإرسال عدة مجلدات معًا، بما فيها المجلدات الفرعية.</p><button class="btn primary full" style="margin-bottom:8px" onclick="openOnMyIPhonePicker()">📱 اختيار محتويات On My iPhone</button><div class="row"><button class="btn primary" onclick="singleInput.click()">📄 ملف</button><button class="btn primary" onclick="fileInput.click()">🗂️ ملفات</button></div><button class="btn soft full" style="margin-top:8px" onclick="folderInput.click()">📁 إضافة مجلد / إرسال الكل</button><p id="iosAllHint" style="margin-top:10px">على iPhone: افتح <b>On My iPhone</b> من نافذة Files ثم اختر المجلد الذي تريد نقله. إذا سمح iOS باختيار الجذر نفسه فسيتم إرسال كل ما بداخله؛ وإذا لم يسمح، اختر المجلدات الظاهرة واحدًا تلو الآخر.</p><input id="singleInput" type="file"><input id="fileInput" type="file" multiple><input id="folderInput" type="file" webkitdirectory directory multiple></div><div id="fileList" class="files" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button id="sendNowBtn" class="btn primary" onclick="sendFiles()">🚀 إرسال الآن</button><button id="cancelSendBtn" class="btn danger" style="display:none" onclick="cancelCurrentTransfer()">⛔ إيقاف</button></div><button class="btn soft full" style="margin-top:8px" onclick="clearFiles()">مسح الملفات</button><div id="status" class="status">جاهز للإرسال والاستقبال.</div>
 <div id="failureSummary" class="install" style="display:none;margin-top:10px"></div>
 <button id="copyTransferReportBtn" class="btn soft full" style="display:none;margin-top:8px" onclick="copyTransferReport()">📋 نسخ تقرير النقل</button>
@@ -40,6 +40,7 @@
 <script>
 const ID_KEY='svln_web_id',NAME_KEY='svln_web_name',TYPE_KEY='svln_web_type',DIRECT_KEY='svln_direct_devices';let myId=localStorage.getItem(ID_KEY)||('web-'+Date.now()+'-'+Math.random().toString(16).slice(2));let files=[],hubDevices=[],directDevices=[],selected=new Set(['windows']);localStorage.setItem(ID_KEY,myId);const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(1)+' GB';function icon(t){return({iphone:'🍎',android:'🤖',laptop:'💻',web:'🌐',windows:'🖥️'})[t]||'📡'}function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function loadLocal(){try{directDevices=JSON.parse(localStorage.getItem(DIRECT_KEY)||'[]')}catch{directDevices=[]}$('myName').value=localStorage.getItem(NAME_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'آيفون جديد':'جهاز ويب');$('myType').value=localStorage.getItem(TYPE_KEY)||((/iPhone|iPad/i.test(navigator.userAgent))?'iphone':'web')}async function register(){const name=$('myName').value.trim()||'جهاز ويب',type=$('myType').value;localStorage.setItem(NAME_KEY,name);localStorage.setItem(TYPE_KEY,type);try{await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})});$('onlineState').textContent='● متصل';$('onlineState').style.background='#ecfdf3';await loadHubDevices()}catch{$('onlineState').textContent='● غير متصل';$('onlineState').style.background='#fef3f2'}}function saveIdentity(){register();toast('تم حفظ اسم الجهاز')}async function heartbeat(){const name=localStorage.getItem(NAME_KEY)||'جهاز ويب',type=localStorage.getItem(TYPE_KEY)||'web';try{await fetch('/api/heartbeat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name,type})})}catch{}}async function loadHubDevices(){try{const r=await fetch('/api/devices?current_id='+encodeURIComponent(myId));const d=await r.json();hubDevices=d.devices||[]}catch{hubDevices=[]}renderDevices()}function saveDirectDevice(){const name=$('directName').value.trim(),ip=$('directIp').value.trim();if(!/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(ip)){toast('عنوان IP غير صحيح');return}const old=directDevices.find(d=>d.ip===ip);if(old)old.name=name||old.name;else directDevices.unshift({name:name||('جهاز '+ip),ip,type:'android'});localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));selected.add('direct:'+ip);$('directName').value='';$('directIp').value='';renderDevices()}function removeDirect(ip){directDevices=directDevices.filter(d=>d.ip!==ip);selected.delete('direct:'+ip);localStorage.setItem(DIRECT_KEY,JSON.stringify(directDevices));renderDevices()}function renderDevices(){const all=[{key:'windows',name:'هذا الكمبيوتر',type:'windows',sub:location.host},...hubDevices.map(d=>({key:'hub:'+d.id,name:d.name,type:d.type,sub:'متصل الآن'})),...directDevices.map(d=>({key:'direct:'+d.ip,name:d.name,type:d.type||'android',sub:d.ip+':5051',direct:true,ip:d.ip}))];$('deviceList').innerHTML=all.map(d=>`<div class="device ${selected.has(d.key)?'selected':''}"><input class="check" type="checkbox" ${selected.has(d.key)?'checked':''} onchange="toggleTarget('${esc(d.key)}',this.checked)"><div style="display:flex;gap:9px;align-items:center;min-width:0"><div class="ico">${icon(d.type)}</div><div style="min-width:0"><div class="name">${esc(d.name)}</div><div class="sub">${esc(d.sub)}</div></div></div>${d.direct?`<button class="mini" onclick="removeDirect('${esc(d.ip)}')">🗑</button>`:'<span>›</span>'}</div>`).join('')||'<div class="empty">لا توجد أجهزة.</div>';updateStats()}function toggleTarget(k,on){on?selected.add(k):selected.delete(k);renderDevices()}function selectAll(){const keys=['windows',...hubDevices.map(d=>'hub:'+d.id),...directDevices.map(d=>'direct:'+d.ip)];if(keys.length&&keys.every(k=>selected.has(k)))selected.clear();else keys.forEach(k=>selected.add(k));renderDevices()}let transferMode='copy';
 function setTransferMode(mode){
+  if(transferRunning){toast('لا يمكن تغيير وضع النقل أثناء الإرسال');return;}
   transferMode=mode==='move'?'move':'copy';
   $('copyModeBtn').className='btn '+(transferMode==='copy'?'primary':'soft');
   $('moveModeBtn').className='btn '+(transferMode==='move'?'primary':'soft');
@@ -115,7 +116,7 @@ function targetHealthSnapshot(){
 function makeTransferReport({total,done,ok,fail,retryQueue,phase,cancelled}){
   const now=new Date();
   return {
-    version:'2.1.13',
+    version:'2.1.17',
     generatedAt:now.toISOString(),
     localTime:now.toLocaleString(),
     userAgent:navigator.userAgent,
@@ -287,7 +288,7 @@ function isTransientConnectionError(error){
 
 function isPermanentTransferError(error){
   const m=String(error||'').toLowerCase();
-  return m.includes('http 422') || m.includes('invalid_name') || m.includes('invalid path') ||
+  return m.includes('destination_conflict') || m.includes('http 422') || m.includes('invalid_name') || m.includes('invalid path') ||
          m.includes('invalid file') || m.includes('اسم') || m.includes('مسار غير مقبول');
 }
 
@@ -444,7 +445,9 @@ async function postRawLegacy(url,file){
 }
 
 async function postRaw(base,file){
-  const chunkSize=50*1024*1024;
+  // Keep small files on the fast path. Reduce pressure on iPhone Safari.
+  const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);
+  const chunkSize=(isIOS?16:50)*1024*1024;
   const fastThreshold=8*1024*1024;
   const rp=relPath(file);
 
@@ -457,18 +460,22 @@ async function postRaw(base,file){
   let state=await getResumeState(base,file);
 
   // Older receiver: keep backward compatibility.
-  if(!state)return postRawLegacy(base+'/upload',file);
+  if(!state){
+    if(!base)throw new Error('Network: تعذر التحقق من حالة الاستكمال على الكمبيوتر');
+    return postRawLegacy(base+'/upload',file);
+  }
   if(state.completed)return true;
 
   let offset=Math.max(0,Math.min(file.size,Number(state.offset||0)));
 
-  while(offset<file.size){
+  // A complete .part may still need a final zero-byte commit.
+  while(true){
     const end=Math.min(file.size,offset+chunkSize);
     const body=file.slice(offset,end);
     let advanced=false;
     let lastError='';
 
-    const maxChunkAttempts=transferPhase==='recovery'?3:1;
+    const maxChunkAttempts=transferPhase==='recovery'?4:2;
     for(let attempt=1;attempt<=maxChunkAttempts&&!advanced;attempt++){
       if(transferCancelled)throw new Error('تم إيقاف النقل');
       const headers={
@@ -484,9 +491,16 @@ async function postRaw(base,file){
         const chunkTimeout=transferPhase==='recovery'?180000:90000;
         const r=await fetchWithTimeout(base+'/upload',{method:'POST',headers,body},chunkTimeout);
         if(r.ok){
-          try{recordWindowsRename(file,await r.clone().json())}catch(e){}
-          advanced=true;
-          break;
+          const result=await r.json();
+          recordWindowsRename(file,result);
+          const confirmed=Number(result.received);
+          if(result.completed===true&&confirmed===file.size)return true;
+          if(Number.isSafeInteger(confirmed)&&confirmed>offset&&confirmed<=end){
+            offset=confirmed;
+            advanced=true;
+            break;
+          }
+          throw new Error('Network: invalid receiver acknowledgement');
         }
         let detail='';
         try{detail=(await r.text()).trim()}catch(e){}
@@ -495,6 +509,7 @@ async function postRaw(base,file){
         lastError=e&&e.message?e.message:String(e);
       }
 
+      if(isPermanentTransferError(lastError))throw new Error(lastError);
       const refreshed=await getResumeState(base,file);
       if(refreshed&&refreshed.completed)return true;
       if(refreshed){
@@ -511,13 +526,8 @@ async function postRaw(base,file){
 
     if(!advanced)throw new Error(lastError||'تعذر استكمال الملف بعد 3 محاولات');
 
-    // A successful 2xx response is sent only after the receiver has persisted
-    // the whole chunk. Avoid another status GET here; it was a major source of
-    // latency for large transfers and thousands of files.
-    if(offset<end)offset=end;
+    // Never advance beyond the receiver-confirmed offset after an interruption.
   }
-
-  return true;
 }
 
 async function sendFiles(){
@@ -725,11 +735,17 @@ async function sendFiles(){
   }else{
     renderFailureReport(lastFailureReport);
     $('status').textContent='انتهى الإرسال.\nنجح: '+ok+'\nفشل: '+fail+(failed.length?'\n\nآخر الملفات الفاشلة:\n'+failed.slice(-8).join('\n'):'');
-    toast(fail?'انتهى مع بعض الأخطاء':'تم الإرسال بنجاح');
+    if(ok+fail!==total){
+      $('status').textContent+='\n⚠️ لم تتم معالجة جميع الملفات: '+(total-ok-fail)+' — أعد المحاولة.';
+      toast('النقل غير مكتمل');
+    }else if(transferMode==='move'&&fail===0&&ok===total){
+      $('status').textContent+='\nتم النسخ. تحقق من الملفات على الكمبيوتر قبل حذف الأصل يدويًا من Files.';
+      toast('اكتمل النسخ — تحقق قبل حذف الأصل');
+    }else toast(fail?'انتهى مع بعض الأخطاء':'تم الإرسال بنجاح');
   }
 }
 
-async function loadInbox(){try{const r=await fetch('/api/inbox/'+encodeURIComponent(myId));const d=await r.json(),arr=d.files||[];$('inboxCount').textContent=arr.length;$('inbox').innerHTML=arr.length?arr.map(f=>`<div class="incoming"><div class="ico">📥</div><div style="min-width:0"><div class="name">${esc(f.filename)}</div><div class="sub">من ${esc(f.sender_name)} • ${fmt(f.size)}</div></div><a class="download" href="/api/download/${encodeURIComponent(f.id)}/${encodeURIComponent(myId)}" onclick="setTimeout(loadInbox,1500)">تنزيل</a></div>`).join(''):'<div class="empty">لا توجد ملفات واردة حاليًا.</div>'}catch{$('inbox').innerHTML='<div class="empty">تعذر تحميل الملفات الواردة.</div>'}}function showTab(t){for(const n of ['send','receive','help']){$(n+'Panel').classList.toggle('active',n===t);$(n+'Tab').classList.toggle('active',n===t)}if(t==='receive')loadInbox()}$('singleInput').addEventListener('change',e=>addFiles([...e.target.files]));$('fileInput').addEventListener('change',e=>addFiles([...e.target.files]));$('folderInput').addEventListener('change',e=>addFiles([...e.target.files]));const dz=$('dropZone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));loadLocal();register();loadInbox();setInterval(()=>{heartbeat();loadHubDevices();loadInbox()},5000);if('caches' in window){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{})}
+async function loadInbox(){try{const r=await fetch('/api/inbox/'+encodeURIComponent(myId));const d=await r.json(),arr=d.files||[];$('inboxCount').textContent=arr.length;$('inbox').innerHTML=arr.length?arr.map(f=>`<div class="incoming"><div class="ico">📥</div><div style="min-width:0"><div class="name">${esc(f.filename)}</div><div class="sub">من ${esc(f.sender_name)} • ${fmt(f.size)}</div></div><a class="download" href="/api/download/${encodeURIComponent(f.id)}/${encodeURIComponent(myId)}" onclick="setTimeout(loadInbox,1500)">تنزيل</a></div>`).join(''):'<div class="empty">لا توجد ملفات واردة حاليًا.</div>'}catch{$('inbox').innerHTML='<div class="empty">تعذر تحميل الملفات الواردة.</div>'}}function showTab(t){for(const n of ['send','receive','help']){$(n+'Panel').classList.toggle('active',n===t);$(n+'Tab').classList.toggle('active',n===t)}if(t==='receive')loadInbox()}$('singleInput').addEventListener('change',e=>addFiles([...e.target.files]));$('fileInput').addEventListener('change',e=>addFiles([...e.target.files]));$('folderInput').addEventListener('change',e=>addFiles([...e.target.files]));const dz=$('dropZone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));loadLocal();register();loadInbox();setInterval(()=>{heartbeat();if(!transferRunning){loadHubDevices();loadInbox()}},5000);if('caches' in window){caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{})}
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>reg.update())).catch(()=>{});
   navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{});

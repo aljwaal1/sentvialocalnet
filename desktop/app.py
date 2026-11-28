@@ -32,11 +32,17 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.16"
+APP_VERSION = "2.1.17"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
 QUEUE_TTL = 24 * 60 * 60
+_RECEIVE_LOCKS = [threading.RLock() for _ in range(256)]
+
+
+def receive_lock(path: Path):
+    key = os.path.normcase(str(path.resolve())).casefold()
+    return _RECEIVE_LOCKS[hash(key) % len(_RECEIVE_LOCKS)]
 
 
 def resource_path(relative: str) -> Path:
@@ -513,8 +519,19 @@ class TransferHandler(BaseHTTPRequestHandler):
 
     def _handle_resume_status(self, query: Dict[str, List[str]]) -> None:
         try:
-            filename = urllib.parse.unquote(query.get("filename", [""])[0])
-            relative = urllib.parse.unquote(query.get("relative", [""])[0])
+            # parse_qs already decoded these values.
+            filename = query.get("filename", [""])[0]
+            relative = query.get("relative", [""])[0]
+            target, _ = self._resolve_receive_target(filename, relative)
+            with receive_lock(target):
+                self._resume_status_locked(query, filename, relative)
+        except ValueError as exc:
+            self._json({"ok": False, "error": str(exc), "code": "INVALID_NAME"}, 422)
+        except Exception as exc:
+            self._json({"ok": False, "error": str(exc)}, 500)
+
+    def _resume_status_locked(self, query, filename, relative):
+        try:
             total = int(query.get("size", ["0"])[0] or 0)
             force = str(query.get("force", ["0"])[0]).lower() in ("1", "true", "yes")
             target, _ = self._resolve_receive_target(filename, relative)
@@ -524,11 +541,13 @@ class TransferHandler(BaseHTTPRequestHandler):
             # that the bytes are identical. Force starts a fresh transfer.
             if force and part.exists():
                 part.unlink(missing_ok=True)
-            completed = (not force) and target.exists() and (total <= 0 or target.stat().st_size == total)
+            if total < 0:
+                raise ValueError("Invalid file size")
+            completed = (not force) and target.is_file() and target.stat().st_size == total
             offset = 0
             if not completed and part.exists():
                 offset = part.stat().st_size
-                if total > 0 and offset > total:
+                if offset > total:
                     part.unlink(missing_ok=True)
                     offset = 0
             self._json({
@@ -543,6 +562,21 @@ class TransferHandler(BaseHTTPRequestHandler):
             self._json({"ok": False, "error": str(exc)}, 500)
 
     def _handle_direct_upload(self) -> None:
+        # Serialize writes for the same destination; bound idle sockets.
+        self.connection.settimeout(60)
+        try:
+            raw_name = self.headers.get("X-File-Name", "")
+            filename = urllib.parse.unquote(raw_name) if raw_name else f"received_{int(time.time())}.bin"
+            relative = urllib.parse.unquote(self.headers.get("X-Relative-Path", ""))
+            target, _ = self._resolve_receive_target(filename, relative)
+            with receive_lock(target):
+                self._direct_upload_locked()
+        except ValueError as exc:
+            self._json({"ok": False, "error": str(exc), "code": "INVALID_NAME"}, 422)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            pass
+
+    def _direct_upload_locked(self) -> None:
         length = int(self.headers.get("Content-Length", "0") or 0)
         if length < 0:
             self._json({"ok": False, "error": "حجم الملف غير معروف"}, 411)
@@ -575,9 +609,18 @@ class TransferHandler(BaseHTTPRequestHandler):
             offset_header = self.headers.get("X-Transfer-Offset")
             resumable = offset_header is not None
             offset = int(offset_header or 0)
+            if total_size < 0 or offset < 0 or offset > total_size or length > total_size - offset:
+                self._json({"ok": False, "error": "INVALID_RANGE"}, 422)
+                return
+            if not resumable and length != total_size:
+                self._json({"ok": False, "error": "INVALID_LENGTH"}, 422)
+                return
 
             if target.exists():
                 if conflict == "skip":
+                    if not target.is_file() or target.stat().st_size != total_size:
+                        self._json({"ok": False, "error": "DESTINATION_CONFLICT", "filename": target.name}, 409)
+                        return
                     remaining = length
                     while remaining > 0:
                         chunk = self.rfile.read(min(BUFFER_SIZE, remaining))
@@ -612,15 +655,14 @@ class TransferHandler(BaseHTTPRequestHandler):
                     remaining -= len(chunk)
 
             received = temp.stat().st_size
-            if total_size > 0 and received < total_size:
+            if received < total_size:
                 self._json({"ok": True, "partial": True, "received": received, "filename": target.name, "renamed_for_windows": renamed_for_windows, "original_filename": original_filename, "saved_filename": target.name})
                 return
-            if total_size > 0 and received > total_size:
+            if received > total_size:
                 self._json({"ok": False, "error": "حجم الملف المستلم أكبر من المتوقع", "received": received}, 409)
                 return
 
-            if target.exists():
-                target.unlink()
+            # Atomic replacement; never delete a destination before rename.
             temp.replace(target)
             self.state.event_queue.put(("received", str(target)))
             self._json({"ok": True, "completed": True, "received": received, "filename": target.name, "size": received, "renamed_for_windows": renamed_for_windows, "original_filename": original_filename, "saved_filename": target.name})

@@ -49,3 +49,54 @@ long_name_2 = "x" * 259 + "y.txt"
 assert safe_filename(long_name_2) != a
 
 print("TRANSFER SAFETY TESTS OK")
+
+
+# HTTP receiver regression: exact offsets, conflicts, and finalization.
+import http.client
+import tempfile
+import threading
+import queue
+from types import SimpleNamespace
+from urllib.parse import urlencode, quote
+
+with tempfile.TemporaryDirectory() as directory:
+    root = Path(directory)
+    module.downloads_dir = lambda: root
+    server = module.ThreadingHTTPServer(('127.0.0.1', 0), module.TransferHandler)
+    server.state = SimpleNamespace(event_queue=queue.Queue())
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    def req(method, url, body=None, headers=None):
+        conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+        try:
+            conn.request(method, url, body=body, headers=headers or {})
+            res = conn.getresponse()
+            return res.status, module.json.loads(res.read())
+        finally:
+            conn.close()
+    def upload(name, total, offset, data):
+        return req('POST', '/upload', data, {'X-File-Name': quote(name), 'X-File-Size': str(total), 'X-Transfer-Offset': str(offset), 'X-Conflict-Policy': 'skip'})
+    def status(name, size):
+        return req('GET', '/api/resume-status?' + urlencode({'filename': name, 'size': size}))[1]
+    try:
+        assert upload('test%20.bin', 10, 0, b'abc')[1]['received'] == 3
+        assert status('test%20.bin', 10)['offset'] == 3
+        assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409
+        assert upload('test%20.bin', 10, 3, b'defghij')[1]['completed']
+        assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
+        assert status('test%20.bin', 10)['completed']
+        assert not status('test%20.bin', 11)['completed']
+        assert upload('test%20.bin', 11, 0, b'abcdefghijk')[0] == 409
+        assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
+        assert upload('invalid.bin', 2, 0, b'abc')[0] == 422
+        assert not (root / 'invalid.bin').exists()
+        (root / 'final.bin.svln.part').write_bytes(b'abc')
+        assert upload('final.bin', 3, 3, b'')[1]['completed']
+        assert (root / 'final.bin').read_bytes() == b'abc'
+        assert upload('empty.bin', 0, 0, b'')[1]['completed']
+        assert (root / 'empty.bin').stat().st_size == 0
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+print('HTTP RESUME AND CONFLICT TESTS OK')

@@ -21,7 +21,7 @@ struct ContentView: View {
             .navigationTitle("نقل محلي Pro")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Text("v2.1.16")
+                    Text("v2.1.17")
                         .font(.caption.bold())
                         .foregroundColor(.secondary)
                 }
@@ -117,6 +117,7 @@ struct ContentView: View {
                 Text("نقل").tag("move")
             }
             .pickerStyle(.segmented)
+            .disabled(service.sending)
 
             if service.transferMode == "move" {
                 Text("النقل يحذف الأصل فقط بعد نجاح الإرسال إلى كل الأجهزة المحددة. إذا تعذر الحذف، يبقى الأصل كما هو.")
