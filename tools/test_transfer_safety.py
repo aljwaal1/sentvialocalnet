@@ -85,6 +85,8 @@ with tempfile.TemporaryDirectory() as directory:
         assert upload('test%20.bin', 10, 3, b'defghij')[1]['completed']
         assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
         assert status('test%20.bin', 10)['completed']
+        assert upload('test%20.bin', 10, 0, b'XXXXXXXXXX')[1]['skipped']
+        assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
         assert not status('test%20.bin', 11)['completed']
         assert upload('test%20.bin', 11, 0, b'abcdefghijk')[0] == 409
         assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'

@@ -32,7 +32,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.17"
+APP_VERSION = "2.1.18"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -515,7 +515,11 @@ class TransferHandler(BaseHTTPRequestHandler):
             elif len(parts) == 1:
                 filename = parts[0]
         filename = safe_filename(filename)
-        return base_dir / filename, filename
+        target = base_dir / filename
+        # Do not follow existing symlinks/junctions out of the receive directory.
+        if not target.resolve().is_relative_to(downloads_dir().resolve()):
+            raise ValueError("Invalid destination path")
+        return target, filename
 
     def _handle_resume_status(self, query: Dict[str, List[str]]) -> None:
         try:
@@ -536,6 +540,8 @@ class TransferHandler(BaseHTTPRequestHandler):
             force = str(query.get("force", ["0"])[0]).lower() in ("1", "true", "yes")
             target, _ = self._resolve_receive_target(filename, relative)
             part = target.with_name(target.name + ".svln.part")
+            if part.is_symlink() or not part.resolve().is_relative_to(downloads_dir().resolve()):
+                raise ValueError("Invalid temporary path")
 
             # Move mode must not trust a same-size pre-existing destination as proof
             # that the bytes are identical. Force starts a fresh transfer.
@@ -634,6 +640,8 @@ class TransferHandler(BaseHTTPRequestHandler):
                     return
 
             temp = target.with_name(target.name + ".svln.part")
+            if temp.is_symlink() or not temp.resolve().is_relative_to(downloads_dir().resolve()):
+                raise ValueError("Invalid temporary path")
             current = temp.stat().st_size if temp.exists() else 0
 
             if resumable:
