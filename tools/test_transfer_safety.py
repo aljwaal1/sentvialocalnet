@@ -95,6 +95,29 @@ with tempfile.TemporaryDirectory() as directory:
         (root / 'final.bin.svln.part').write_bytes(b'abc')
         assert upload('final.bin', 3, 3, b'')[1]['completed']
         assert (root / 'final.bin').read_bytes() == b'abc'
+        # Actual paths rejected in the user's transfer report (plus signs and .nib folders).
+        paths = [
+            'Downloads/Payload 3/ost.app/Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib/objects-14.0+.nib',
+            'Downloads/Payload 2/ost.app/Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib/objects-14.0+.nib',
+            'Downloads/Payload 2/ost.app/Base.lproj/Main.storyboardc/GP9-Xx-FOr-view-7UG-vu-ifu.nib/objects-14.0+.nib',
+            'Downloads/Payload/ost.app/Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib/objects-14.0+.nib',
+        ]
+        for relative in paths:
+            payload = b'nib-test'
+            result = req('POST', '/upload', payload, {'X-File-Name': quote('objects-14.0+.nib'), 'X-Relative-Path': quote(relative), 'X-File-Size': str(len(payload))})
+            assert result[0] == 200 and result[1]['completed'], (relative, result)
+            assert (root / relative).read_bytes() == payload
+        bad = req('POST', '/upload', b'x', {'X-File-Name': 'test.bin', 'X-Relative-Path': '../test.bin', 'X-File-Size': '1'})
+        assert bad[0] == 422
+        with tempfile.TemporaryDirectory() as outside:
+            link = root / 'outside-link'
+            try:
+                link.symlink_to(outside, target_is_directory=True)
+            except OSError:
+                pass  # Windows CI can lack the permission to create a symlink.
+            else:
+                bad = req('POST', '/upload', b'x', {'X-File-Name': 'test.bin', 'X-Relative-Path': 'outside-link/test.bin', 'X-File-Size': '1'})
+                assert bad[0] == 422 and not (Path(outside) / 'test.bin').exists()
         assert upload('empty.bin', 0, 0, b'')[1]['completed']
         assert (root / 'empty.bin').stat().st_size == 0
     finally:

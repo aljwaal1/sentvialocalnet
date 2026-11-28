@@ -9,6 +9,7 @@ import os
 import queue
 import shutil
 import socket
+import stat
 import sys
 import threading
 import time
@@ -32,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.21"
+APP_VERSION = "2.1.22"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -41,7 +42,7 @@ _RECEIVE_LOCKS = [threading.RLock() for _ in range(256)]
 
 
 def receive_lock(path: Path):
-    key = os.path.normcase(str(path.resolve())).casefold()
+    key = os.path.normcase(str(path.absolute())).casefold()
     return _RECEIVE_LOCKS[hash(key) % len(_RECEIVE_LOCKS)]
 
 
@@ -102,6 +103,33 @@ def downloads_dir() -> Path:
     path = active_receive_dir()
     path.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def checked_receive_path(root: Path, target: Path) -> Path:
+    """Validate every existing component; never follow a link or junction.
+    Missing descendants are safe lexical children of the checked parent.
+    Avoid Windows resolve() on a nonexistent deep destination.
+    """
+    try:
+        relative = target.relative_to(root)
+    except ValueError:
+        raise ValueError("Invalid destination path") from None
+    if not relative.parts or any(part in ("", ".", "..") for part in relative.parts):
+        raise ValueError("Invalid destination path")
+    current = root
+    for component in relative.parts:
+        current = current / component
+        try:
+            info = current.lstat()
+        except FileNotFoundError:
+            break
+        if stat.S_ISLNK(info.st_mode) or (
+            getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+        ):
+            raise ValueError("Destination link or junction is not allowed")
+        if current != target and not stat.S_ISDIR(info.st_mode):
+            raise ValueError("Destination parent is not a directory")
+    return target
 
 
 WINDOWS_INVALID_CHARS = set('\\/:*?"<>|')
@@ -548,7 +576,9 @@ class TransferHandler(BaseHTTPRequestHandler):
     def _resolve_receive_target(self, filename: str, relative: str) -> Tuple[Path, str]:
         base_dir = downloads_dir()
         if relative:
-            raw_parts = [part for part in relative.replace("\\", "/").split("/") if part not in ("", ".", "..")]
+            raw_parts = relative.replace("\\", "/").split("/")
+            if any(part in ("", ".", "..") for part in raw_parts):
+                raise ValueError("Invalid relative path")
             parts = [safe_filename(part) for part in raw_parts]
             if len(parts) > 1:
                 base_dir = base_dir.joinpath(*parts[:-1])
@@ -557,10 +587,7 @@ class TransferHandler(BaseHTTPRequestHandler):
                 filename = parts[0]
         filename = safe_filename(filename)
         target = base_dir / filename
-        # Do not follow existing symlinks/junctions out of the receive directory.
-        if not target.resolve().is_relative_to(downloads_dir().resolve()):
-            raise ValueError("Invalid destination path")
-        return target, filename
+        return checked_receive_path(downloads_dir(), target), filename
 
     def _handle_resume_status(self, query: Dict[str, List[str]]) -> None:
         try:
@@ -581,8 +608,7 @@ class TransferHandler(BaseHTTPRequestHandler):
             force = str(query.get("force", ["0"])[0]).lower() in ("1", "true", "yes")
             target, _ = self._resolve_receive_target(filename, relative)
             part = target.with_name(target.name + ".svln.part")
-            if part.is_symlink() or not part.resolve().is_relative_to(downloads_dir().resolve()):
-                raise ValueError("Invalid temporary path")
+            checked_receive_path(downloads_dir(), part)
 
             # Move mode must not trust a same-size pre-existing destination as proof
             # that the bytes are identical. Force starts a fresh transfer.
@@ -681,8 +707,7 @@ class TransferHandler(BaseHTTPRequestHandler):
                     return
 
             temp = target.with_name(target.name + ".svln.part")
-            if temp.is_symlink() or not temp.resolve().is_relative_to(downloads_dir().resolve()):
-                raise ValueError("Invalid temporary path")
+            checked_receive_path(downloads_dir(), temp)
             current = temp.stat().st_size if temp.exists() else 0
 
             if resumable:
