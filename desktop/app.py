@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.24"
+APP_VERSION = "2.1.25"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -463,6 +463,9 @@ class TransferHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self._cors()
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -506,7 +509,13 @@ class TransferHandler(BaseHTTPRequestHandler):
         path = parsed.path
         query = urllib.parse.parse_qs(parsed.query)
         web_root = resource_path("web")
-        if path in ("/", "/index.html"):
+        if path in ("/", "/index.html") and query.get("v", [""])[0] != APP_VERSION:
+            self.send_response(302)
+            self.send_header("Location", f"/?v={APP_VERSION}")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif path in ("/", "/index.html"):
             self._serve_file(web_root / "index.html", "text/html; charset=utf-8")
         elif path == "/manifest.webmanifest":
             self._serve_file(web_root / "manifest.webmanifest", "application/manifest+json")
@@ -953,7 +962,7 @@ class DesktopApp:
             self.server = TransferServer(("0.0.0.0", PORT), self.state)
             self.server_thread = threading.Thread(target=self.server.serve_forever, name="svln-server", daemon=True)
             self.server_thread.start()
-            url = f"http://{local_ip()}:{PORT}"
+            url = f"http://{local_ip()}:{PORT}/?v={APP_VERSION}"
             self.url_var.set(url)
             self._make_qr(url)
             self._log(f"تم تشغيل الاستقبال: {url}")
@@ -970,7 +979,7 @@ class DesktopApp:
         self.qr_label.configure(image=self.qr_photo, width=118, height=118)
 
     def _open_web_app(self) -> None:
-        webbrowser.open(f"http://{local_ip()}:{PORT}")
+        webbrowser.open(f"http://{local_ip()}:{PORT}/?v={APP_VERSION}")
 
     def _save_computer_name(self) -> None:
         self.store.set_device_name(self.my_name_var.get())

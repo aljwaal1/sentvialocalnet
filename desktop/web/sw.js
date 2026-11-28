@@ -1,3 +1,4 @@
+// Cache policy revision 2.1.25
 // SendViaLocalNet: always prefer the newest UI from the Windows host.
 // Old PWA caches are removed on activation so iPhone/Safari cannot stay stuck
 // on an obsolete interface after the Windows app is updated.
@@ -8,7 +9,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => /svln|send.?via.?local.?net/i.test(key)).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });

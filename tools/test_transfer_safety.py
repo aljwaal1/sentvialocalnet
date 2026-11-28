@@ -79,6 +79,12 @@ with tempfile.TemporaryDirectory() as directory:
     def status(name, size):
         return req('GET', '/api/resume-status?' + urlencode({'filename': name, 'size': size}))[1]
     try:
+        conn = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+        conn.request('GET', '/')
+        res = conn.getresponse()
+        assert res.status == 302 and res.getheader('Location') == '/?v=' + module.APP_VERSION
+        assert 'no-store' in res.getheader('Cache-Control')
+        res.read(); conn.close()
         assert upload('test%20.bin', 10, 0, b'abc')[1]['received'] == 3
         assert status('test%20.bin', 10)['offset'] == 3
         assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409
