@@ -1,0 +1,36 @@
+// Exercise the actual inline Safari upload functions using a mock HTTP receiver.
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('desktop/web/index.html','utf8');
+const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new vm.Script(js); // Parse the complete UI.
+const block=js.slice(js.indexOf('function uploadWithProgress('),js.indexOf('async function sendFiles('));
+let uploaded=[],state={offset:0,completed:false},progress=[];
+class MockXHR {
+  constructor(){this.upload={};this.headers={};}
+  open(method,url){this.url=url;}
+  setRequestHeader(k,v){this.headers[k]=v;}
+  send(body){
+    uploaded.push({size:body.size,offset:this.headers['X-Transfer-Offset']});
+    this.upload.onprogress({loaded:body.size});this.upload.onload();
+    this.status=200;const offset=Number(this.headers['X-Transfer-Offset']||0);
+    state.offset=offset+body.size;state.completed=state.offset===Number(this.headers['X-File-Size']);
+    this.responseText=JSON.stringify({received:state.offset,completed:state.completed});this.onload();
+  }
+  abort(){this.onabort();}
+}
+const ctx={XMLHttpRequest:MockXHR,activeControllers:new Set(),transferCancelled:false,transferPhase:'primary',
+ navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:1},relPath:f=>f.name,
+ recordWindowsRename(){},getResumeState:async()=>state,isPermanentTransferError:()=>false,
+ setTimeout,clearTimeout,Error,Number,Math,Promise,JSON,encodeURIComponent};
+vm.createContext(ctx);vm.runInContext(block,ctx);
+function file(size){return {name:'test.pdf',size,slice:(a,b)=>({size:b-a})};}
+(async()=>{
+  assert.equal(await ctx.postRaw('',file(35*1024*1024),n=>progress.push(n)),true);
+  assert.equal(uploaded.length,1);assert.equal(uploaded[0].size,35*1024*1024);
+  assert.equal(progress.at(-1),35*1024*1024);
+  uploaded=[];state={offset:7*1024*1024,completed:false};
+  assert.equal(await ctx.postRaw('',file(80*1024*1024)),true);
+  assert.equal(Number(uploaded[0].offset),7*1024*1024);
+  assert.equal(state.offset,80*1024*1024);
+  console.log('WEB UPLOAD TESTS OK');
+})().catch(e=>{console.error(e);process.exitCode=1});

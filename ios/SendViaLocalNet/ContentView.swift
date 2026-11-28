@@ -21,7 +21,7 @@ struct ContentView: View {
             .navigationTitle("نقل محلي Pro")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Text("v2.1.19")
+                    Text("v2.1.20")
                         .font(.subheadline.bold())
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)

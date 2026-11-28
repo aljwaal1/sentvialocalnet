@@ -49,6 +49,9 @@ jobs:
       - name: Transfer safety regression tests
         run: python tools/test_transfer_safety.py
 
+      - name: Validate Safari upload logic
+        run: node tools/test_web_upload.js
+
       - name: Build standalone EXE
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name SendViaLocalNet --add-data "desktop/web;web" --paths desktop --distpath desktop/dist --workpath desktop/build desktop/launcher.py
 

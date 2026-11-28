@@ -10,7 +10,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
 <link rel="apple-touch-icon" href="/icon.svg">
-<title>نقل محلي Pro — v2.1.19</title>
+<title>نقل محلي Pro — v2.1.20</title>
 <style>
 :root{--bg:#f4f6fc;--panel:#fff;--text:#101828;--muted:#667085;--line:#e4e7ec;--primary:#4f46e5;--purple:#7c3aed;--green:#12b76a;--red:#f04438;--blue:#0284c7;--shadow:0 18px 55px rgba(16,24,40,.10);--radius:23px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 85% 0,#ddd9ff,transparent 32%),linear-gradient(135deg,#f8fafc,#eef2ff)}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:19px;background:rgba(255,255,255,.86);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(16,24,40,.07)}.brand{display:flex;gap:10px;align-items:center}.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:24px;background:linear-gradient(135deg,var(--primary),#06b6d4)}.brand b{display:block}.brand small{display:block;color:var(--muted);margin-top:2px}.online{font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;background:#ecfdf3;color:#027a48}.hero{margin-top:14px;padding:23px;border-radius:27px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 25%),linear-gradient(135deg,#4338ca,#7c3aed 60%,#0891b2);box-shadow:var(--shadow)}.hero h1{margin:0 0 7px;font-size:28px}.hero p{margin:0;color:#ede9fe;line-height:1.75}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:15px}.stat{padding:13px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:#e0e7ff}.grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:14px;margin-top:14px}.card{background:var(--panel);border-radius:var(--radius);padding:16px;box-shadow:0 10px 35px rgba(16,24,40,.07)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.head h2{font-size:18px;margin:0}.badge{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;background:#eef2ff;color:#4338ca}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:5px;background:#f2f4f7;border-radius:14px;margin-bottom:13px}.tab{border:0;background:transparent;padding:10px 6px;border-radius:10px;color:#667085;font-weight:800}.tab.active{background:#fff;color:#4338ca;box-shadow:0 4px 14px rgba(16,24,40,.08)}.panel{display:none}.panel.active{display:block}label{display:block;font-size:12px;font-weight:800;color:#475467;margin:8px 0 5px}input,select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;outline:none;background:#fff}input:focus,select:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.12)}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{border:0;border-radius:13px;padding:12px 13px;font-weight:800}.primary{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff}.soft{background:#eef2ff;color:#4338ca}.green{background:#ecfdf3;color:#027a48}.danger{background:#fef3f2;color:#b42318}.full{width:100%}.devices,.files,.inbox{display:grid;gap:8px}.device,.file,.incoming{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:15px;background:#fff}.device.selected{background:#f8faff;border-color:#818cf8}.check{width:18px;height:18px;accent-color:#6366f1}.ico{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:#f2f4ff;font-size:20px}.name{font-weight:800;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:var(--muted);margin-top:3px;direction:ltr;text-align:right}.mini{border:0;border-radius:9px;padding:7px;background:#f2f4f7}.drop{text-align:center;padding:27px 14px;border:2px dashed #c7d2fe;border-radius:19px;background:linear-gradient(#fafaff,#fff)}.drop.drag{background:#eef2ff;border-color:#6366f1}.cloud{font-size:43px}.drop h3{margin:7px 0 4px}.drop p{margin:0 0 12px;color:var(--muted);font-size:12px}#fileInput,#singleInput,#folderInput{display:none}.status{white-space:pre-wrap;line-height:1.65;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#f8fafc;color:#475467;font-size:13px}.progress{height:7px;background:#eaecf0;border-radius:999px;overflow:hidden;margin-top:8px}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4f46e5,#06b6d4);transition:.25s}.empty{text-align:center;color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:15px}.download{text-decoration:none;padding:9px 11px;border-radius:11px;background:#ecfdf3;color:#027a48;font-weight:800;font-size:12px}.install{padding:13px;border-radius:15px;background:#fffaeb;border:1px solid #fedf89;color:#7a2e0e;font-size:13px;line-height:1.7}.toast{position:fixed;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:100;background:#101828;color:#fff;padding:12px 14px;border-radius:13px;opacity:0;transform:translateY(18px);transition:.25s;text-align:center}.toast.show{opacity:1;transform:none}@media(max-width:850px){.grid{grid-template-columns:1fr}.app{padding:9px}.hero{padding:19px;border-radius:22px}.hero h1{font-size:24px}.brand small{display:none}}@media(max-width:520px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:19px}.card{padding:13px;border-radius:18px}.tabs{font-size:12px}.device,.file,.incoming{grid-template-columns:auto 1fr}.device .mini,.incoming .download{grid-column:2}.nav{border-radius:15px}}
@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="app">
-<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="badge" id="appVersion" style="font-size:14px;white-space:nowrap;direction:ltr" aria-label="App version">v2.1.19</span><div class="online" id="onlineState">● متصل</div></div></nav>
+<nav class="nav"><div class="brand"><div class="logo">⇄</div><div><b>نقل محلي Pro</b><small>نسخة iPhone والمتصفح</small></div></div><div style="display:flex;align-items:center;gap:8px"><span class="badge" id="appVersion" style="font-size:14px;white-space:nowrap;direction:ltr" aria-label="App version">v2.1.20</span><div class="online" id="onlineState">● متصل</div></div></nav>
 <section class="hero"><h1>إرسال ⇄ استقبال باتجاهين</h1><p>انقل الملفات في الاتجاهين بين iPhone وWindows وAndroid داخل نفس شبكة Wi‑Fi.</p><div class="stats"><div class="stat"><b id="targetCount">0</b><span>جهاز محدد</span></div><div class="stat"><b id="fileCount">0</b><span>ملف مختار</span></div><div class="stat"><b id="inboxCount">0</b><span>ملف وارد</span></div></div></section>
 <div class="grid">
 <section class="card"><div class="head"><h2>إعداد الجهاز</h2><span class="badge">يحفظ محليًا</span></div><label>اسم هذا الجهاز</label><input id="myName" placeholder="مثال: آيفون أسامة"><label>نوع الجهاز</label><select id="myType"><option value="iphone">🍎 آيفون / آيباد</option><option value="android">🤖 أندرويد</option><option value="laptop">💻 لابتوب</option><option value="web">🌐 متصفح</option></select><button class="btn primary full" style="margin-top:10px" onclick="saveIdentity()">حفظ وتفعيل الجهاز</button><div class="install" style="margin-top:12px"><b>تثبيت على الآيفون:</b> افتح قائمة المشاركة في Safari ثم اختر <b>إضافة إلى الشاشة الرئيسية</b>. ستظهر الأداة بأيقونة وتفتح كأنها تطبيق.</div><div class="head" style="margin-top:16px"><h2>الأجهزة المستهدفة</h2><button class="btn soft" onclick="selectAll()">تحديد الكل</button></div><div id="deviceList" class="devices"></div><div class="head" style="margin-top:16px"><h2>إضافة Android مباشر</h2><span class="badge">IP اختياري</span></div><div class="row"><input id="directName" placeholder="اسم الجهاز"><input id="directIp" inputmode="decimal" placeholder="192.168.1.20"></div><button class="btn soft full" style="margin-top:8px" onclick="saveDirectDevice()">+ حفظ الجهاز</button></section>
@@ -33,7 +33,7 @@
 <div id="failureSummary" class="install" style="display:none;margin-top:10px"></div>
 <button id="copyTransferReportBtn" class="btn soft full" style="display:none;margin-top:8px" onclick="copyTransferReport()">📋 نسخ تقرير النقل</button>
 <button id="downloadFailureReportBtn" class="btn soft full" style="display:none;margin-top:8px" onclick="downloadFailureReport()">⬇️ تنزيل تقرير أسباب الفشل</button>
-<div class="progress"><span id="progress"></span></div></div>
+<div id="liveTransfer" class="status" style="display:none;margin-top:8px" aria-live="polite"></div><div class="progress"><span id="progress"></span></div></div>
 <div id="receivePanel" class="panel"><div class="head"><h2>الملفات الواردة</h2><button class="btn soft" onclick="loadInbox()">تحديث</button></div><div id="inbox" class="inbox"></div></div>
 <div id="helpPanel" class="panel"><div class="install"><b>قبل الاستخدام:</b><br>• يجب أن يكون الكمبيوتر والهاتف على شبكة Wi‑Fi نفسها.<br>• اترك برنامج Windows مفتوحًا ليعمل كمركز اتصال للآيفون.<br>• لإرسال مباشر إلى Android، شغّل الاستقبال في تطبيق Android ثم أضف IP الخاص به.<br>• النقل يعمل باتجاهين: أي جهاز يمكن أن يرسل أو يستقبل.<br>• الملفات الواردة للآيفون تظهر في تبويب استقبال، ثم اضغط تنزيل.</div></div>
 </section></div></div><div id="toast" class="toast"></div>
@@ -117,7 +117,7 @@ function targetHealthSnapshot(){
 function makeTransferReport({total,done,ok,fail,retryQueue,phase,cancelled}){
   const now=new Date();
   return {
-    version:'2.1.19',
+    version:'2.1.20',
     generatedAt:now.toISOString(),
     localTime:now.toLocaleString(),
     userAgent:navigator.userAgent,
@@ -418,7 +418,36 @@ async function getResumeState(base,file){
   }
 }
 
-async function postRawLegacy(url,file){
+// XHR sends a File directly and exposes upload progress in Safari.
+// Timeout is based on inactivity, not the total duration of a healthy transfer.
+function uploadWithProgress(url,headers,body,onProgress=()=>{}){
+  return new Promise((resolve,reject)=>{
+    if(transferCancelled){reject(new Error('تم إيقاف النقل'));return;}
+    const xhr=new XMLHttpRequest();
+    let timer,settled=false;
+    const controller={abort:()=>xhr.abort()};
+    function finish(error,value){
+      if(settled)return;
+      settled=true;clearTimeout(timer);activeControllers.delete(controller);
+      if(error)reject(error);else resolve(value);
+    }
+    function arm(){clearTimeout(timer);timer=setTimeout(()=>{
+      finish(new Error('Network: توقف تقدم الإرسال لمدة 45 ثانية'));xhr.abort();
+    },45000);}
+    xhr.open('POST',url,true);
+    for(const [key,value] of Object.entries(headers))xhr.setRequestHeader(key,value);
+    xhr.upload.onprogress=e=>{arm();onProgress(Math.min(body.size,e.loaded));};
+    xhr.upload.onload=()=>{arm();onProgress(body.size);};
+    xhr.onload=()=>finish(null,{ok:xhr.status>=200&&xhr.status<300,status:xhr.status,
+      json:async()=>JSON.parse(xhr.responseText),text:async()=>xhr.responseText});
+    xhr.onerror=()=>finish(new Error('Network: Load failed'));
+    xhr.onabort=()=>finish(new Error(transferCancelled?'تم إيقاف النقل':'Network: upload aborted'));
+    activeControllers.add(controller);arm();
+    try{xhr.send(body);}catch(e){finish(e);}
+  });
+}
+
+async function postRawLegacy(url,file,onProgress=()=>{}){
   const headers={
     'Content-Type':'application/octet-stream',
     'X-File-Name':encodeURIComponent(file.name),
@@ -432,8 +461,8 @@ async function postRawLegacy(url,file){
   for(let attempt=1;attempt<=maxAttempts;attempt++){
     if(transferCancelled)throw new Error('تم إيقاف النقل');
     try{
-      const smallTimeout=transferPhase==='recovery'?90000:25000;
-      const r=await fetchWithTimeout(url,{method:'POST',headers,body:file},smallTimeout);
+      onProgress(0);
+      const r=await uploadWithProgress(url,headers,file,onProgress);
       if(r.ok){
         if(url==='/upload'){
           const result=await r.json();
@@ -441,7 +470,7 @@ async function postRawLegacy(url,file){
           if(result.skipped===true)return 'existing';
           if(result.completed!==true||Number(result.received)!==file.size)throw new Error('Network: invalid receiver acknowledgement');
         }else{
-          try{recordWindowsRename(file,await r.clone().json())}catch(e){}
+          try{recordWindowsRename(file,await r.json())}catch(e){}
         }
         return true;
       }
@@ -456,17 +485,19 @@ async function postRawLegacy(url,file){
   throw new Error(lastError||(transferPhase==='recovery'?'تعذر الإرسال بعد محاولات الاستعادة':'تعثر الإرسال في المرور الأول'));
 }
 
-async function postRaw(base,file){
+async function postRaw(base,file,onProgress=()=>{}){
   // Keep small files on the fast path. Reduce pressure on iPhone Safari.
   const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);
   const chunkSize=(isIOS?16:50)*1024*1024;
-  const fastThreshold=8*1024*1024;
+  const fastThreshold=64*1024*1024;
   const rp=relPath(file);
 
   // Thousands of small files are much faster with one POST and retry,
   // avoiding 2-3 resume-status requests for every tiny file.
   if(file.size<fastThreshold){
-    return postRawLegacy(base+'/upload',file);
+    try{return await postRawLegacy(base+'/upload',file,onProgress);}
+    catch(e){if(transferCancelled||isPermanentTransferError(e.message)||file.size===0||base)throw e;}
+    // On failure, resume the partial data already saved by Windows.
   }
 
   let state=await getResumeState(base,file);
@@ -474,7 +505,7 @@ async function postRaw(base,file){
   // Older receiver: keep backward compatibility.
   if(!state){
     if(!base)throw new Error('Network: تعذر التحقق من حالة الاستكمال على الكمبيوتر');
-    return postRawLegacy(base+'/upload',file);
+    return postRawLegacy(base+'/upload',file,onProgress);
   }
   if(state.completed)return 'existing';
 
@@ -484,6 +515,7 @@ async function postRaw(base,file){
   while(true){
     const end=Math.min(file.size,offset+chunkSize);
     const body=file.slice(offset,end);
+    onProgress(offset);
     let advanced=false;
     let lastError='';
 
@@ -500,8 +532,8 @@ async function postRaw(base,file){
       if(rp&&rp!==file.name)headers['X-Relative-Path']=encodeURIComponent(rp);
 
       try{
-        const chunkTimeout=transferPhase==='recovery'?180000:90000;
-        const r=await fetchWithTimeout(base+'/upload',{method:'POST',headers,body},chunkTimeout);
+        const start=offset;
+        const r=await uploadWithProgress(base+'/upload',headers,body,n=>onProgress(start+n));
         if(r.ok){
           const result=await r.json();
           recordWindowsRename(file,result);
@@ -571,8 +603,8 @@ async function sendFiles(){
 
   const tasks=[];
   for(const file of files){
-    if(toWindows)tasks.push({name:file.name,path:relPath(file),size:file.size,target:'Windows',healthBase:'',run:()=>postRaw('',file)});
-    for(const ip of direct)tasks.push({name:file.name,path:relPath(file),size:file.size,target:ip,healthBase:'http://'+ip+':5051',run:()=>postRaw('http://'+ip+':5051',file)});
+    if(toWindows)tasks.push({name:file.name,path:relPath(file),size:file.size,target:'Windows',healthBase:'',run:progress=>postRaw('',file,progress)});
+    for(const ip of direct)tasks.push({name:file.name,path:relPath(file),size:file.size,target:ip,healthBase:'http://'+ip+':5051',run:progress=>postRaw('http://'+ip+':5051',file,progress)});
     if(hub.length){
       tasks.push({name:file.name,path:relPath(file),size:file.size,target:'Hub',healthBase:'',run:async()=>{
         const sender=encodeURIComponent(localStorage.getItem(NAME_KEY)||'جهاز ويب');
@@ -597,7 +629,17 @@ async function sendFiles(){
   let bytesDone=0;
   const totalBytes=tasks.reduce((sum,t)=>sum+t.size,0);
   const started=Date.now();
+  const activeBytes=new Map();let lastDraw=0;
+  const live=$('liveTransfer');live.style.display='block';live.textContent='جارٍ تجهيز الاتصال والملفات…';
+  function liveProgress(task,n){
+    activeBytes.set(task,Math.max(0,Math.min(task.size,n)));
+    const now=Date.now();if(now-lastDraw<250)return;lastDraw=now;
+    const sent=bytesDone+[...activeBytes.values()].reduce((a,b)=>a+b,0);
+    const speed=sent/Math.max(1,(now-started)/1000);
+    live.textContent='جاري الإرسال: '+task.name+'\n'+fmt(sent)+' / '+fmt(totalBytes)+' • متوسط '+fmt(speed)+'/s\nالبيانات المرسلة قبل تأكيد الحفظ';
+  }
   function markCompleted(task,result){
+    activeBytes.delete(task);
     if(result==='existing')unverifiedExisting.push(task.path+' → '+task.target);
     else {ok++;bytesDone+=task.size;}
   }
@@ -624,10 +666,11 @@ async function sendFiles(){
       if(!healthy||transferCancelled)return;
 
       try{
-        const result=await task.run();
+        const result=await task.run(n=>liveProgress(task,n));
         markTargetSuccess(task.healthBase||'');
         markCompleted(task,result);
       }catch(e){
+        activeBytes.delete(task);
         const error=e&&e.message?e.message:String(e);
 
         if(isPermanentTransferError(error)){
@@ -687,10 +730,11 @@ async function sendFiles(){
         const healthy=await waitForTarget(task.healthBase||'',task.target||'الجهاز');
         if(!healthy||transferCancelled)break;
         try{
-          const result=await task.run();
+          const result=await task.run(n=>liveProgress(task,n));
           markTargetSuccess(task.healthBase||'');
           markCompleted(task,result);
         }catch(e){
+          activeBytes.delete(task);
           fail++;
           let error=e&&e.message?e.message:String(e);
           if(isTransientConnectionError(error)){
@@ -739,6 +783,7 @@ async function sendFiles(){
     transferRunning=false;
     transferPhase='idle';
     setSendingUi(false);
+    live.textContent='الحجم المؤكد حديثًا: '+fmt(bytesDone)+' / '+fmt(totalBytes);
   }
 
   lastTransferReport=makeTransferReport({total,done,ok,fail,retryQueue,phase:(transferCancelled?'cancelled':'completed'),cancelled:transferCancelled});
