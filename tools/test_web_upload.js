@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync('desktop/web/index.html','utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(js); // Parse the complete UI.
-const block=js.slice(js.indexOf('function uploadWithProgress('),js.indexOf('async function sendFiles('));
+const block=js.slice(js.indexOf('function readChunkBuffer('),js.indexOf('async function sendFiles('));
 let uploaded=[],state={offset:0,completed:false},progress=[],failNext=false;
 class MockXHR {
   constructor(){this.upload={};this.headers={};}
