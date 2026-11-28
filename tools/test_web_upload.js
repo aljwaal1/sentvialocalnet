@@ -3,6 +3,10 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync('desktop/web/index.html','utf8');
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 new vm.Script(js); // Parse the complete UI.
+const groupStart=js.indexOf('function relPath('),groupEnd=js.indexOf('function addFolderFiles(');
+const groupCtx={};vm.createContext(groupCtx);vm.runInContext(js.slice(groupStart,groupEnd),groupCtx);
+const selections=[{name:'a.pdf',webkitRelativePath:'Downloads/Books/a.pdf',size:12},{name:'a.pdf',webkitRelativePath:'Documents/a.pdf',size:20},{name:'b.png',webkitRelativePath:'Downloads/b.png',size:8}];
+assert(groupCtx.folderPathsAvailable(selections));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',size:12}]));assert(!groupCtx.folderPathsAvailable([]));assert.equal(JSON.stringify(groupCtx.folderGroups(selections)),JSON.stringify([{name:'Downloads',count:2,size:20},{name:'Documents',count:1,size:20}]));
 const block=js.slice(js.indexOf('function readChunkBuffer('),js.indexOf('async function sendFiles('));
 let uploaded=[],state={offset:0,completed:false},progress=[],failNext=false;
 class MockXHR {
