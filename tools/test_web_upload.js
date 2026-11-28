@@ -10,16 +10,18 @@ class MockXHR {
   open(method,url){this.url=url;}
   setRequestHeader(k,v){this.headers[k]=v;}
   send(body){
-    uploaded.push({size:body.size,offset:this.headers['X-Transfer-Offset']});
+    const size=body.byteLength??body.size;
+    uploaded.push({size,offset:this.headers['X-Transfer-Offset']});
     if(failNext){failNext=false;this.onerror();return;}
-    this.upload.onprogress({loaded:body.size});this.upload.onload();
+    this.upload.onprogress({loaded:size});this.upload.onload();
     this.status=200;const offset=Number(this.headers['X-Transfer-Offset']||0);
-    state.offset=offset+body.size;state.completed=state.offset===Number(this.headers['X-File-Size']);
+    state.offset=offset+size;state.completed=state.offset===Number(this.headers['X-File-Size']);
     this.responseText=JSON.stringify({received:state.offset,completed:state.completed});this.onload();
   }
   abort(){this.onabort();}
 }
-const ctx={XMLHttpRequest:MockXHR,activeControllers:new Set(),transferCancelled:false,transferPhase:'primary',
+class MockFileReader {readAsArrayBuffer(slice){this.result=new ArrayBuffer(slice.size);this.onload();}abort(){this.onabort();}}
+const ctx={FileReader:MockFileReader,XMLHttpRequest:MockXHR,activeControllers:new Set(),transferCancelled:false,transferPhase:'primary',
  Date,navigator:{userAgent:'iPhone',platform:'iPhone',maxTouchPoints:1},relPath:f=>f.name,
  recordWindowsRename(){},getResumeState:async()=>state,isPermanentTransferError:()=>false,
  setTimeout,clearTimeout,Error,Number,Math,Promise,JSON,encodeURIComponent};
@@ -37,11 +39,11 @@ function file(size){return {name:'test.pdf',size,slice:(a,b)=>({size:b-a})};}
   assert.equal(Number(uploaded[0].offset),7*1024*1024);
   assert.equal(state.offset,80*1024*1024);
   let expected=7*1024*1024;
-  for(const part of uploaded){assert.equal(Number(part.offset),expected);expected+=part.size;assert(part.size<=64*1024*1024);}
+  for(const part of uploaded){assert.equal(Number(part.offset),expected);expected+=part.size;assert(part.size<=8*1024*1024);}
   assert.equal(expected,80*1024*1024);
   uploaded=[];state={offset:0,completed:false};failNext=true;
   assert.equal(await ctx.postRaw('',file(80*1024*1024)),true);
-  assert.equal(uploaded[0].size,8*1024*1024);
+  assert.equal(uploaded[0].size,4*1024*1024);
   assert.equal(uploaded[1].size,4*1024*1024);
   assert.equal(Number(uploaded[1].offset),0);
   assert.equal(state.offset,80*1024*1024);

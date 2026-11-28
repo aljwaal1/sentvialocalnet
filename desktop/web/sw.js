@@ -1,4 +1,4 @@
-// Cache policy revision 2.1.25
+// Cache policy revision 2.1.26
 // SendViaLocalNet: always prefer the newest UI from the Windows host.
 // Old PWA caches are removed on activation so iPhone/Safari cannot stay stuck
 // on an obsolete interface after the Windows app is updated.

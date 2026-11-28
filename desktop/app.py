@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.25"
+APP_VERSION = "2.1.26"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -645,7 +645,8 @@ class TransferHandler(BaseHTTPRequestHandler):
 
     def _handle_direct_upload(self) -> None:
         # Serialize writes for the same destination; bound idle sockets.
-        self.connection.settimeout(90)
+        # Chunked requests time out promptly so the next resume query can acquire the lock.
+        self.connection.settimeout(20 if self.headers.get("X-Transfer-Offset") is not None else 90)
         try:
             raw_name = self.headers.get("X-File-Name", "")
             filename = urllib.parse.unquote(raw_name) if raw_name else f"received_{int(time.time())}.bin"
@@ -751,6 +752,9 @@ class TransferHandler(BaseHTTPRequestHandler):
             self._json({"ok": True, "completed": True, "received": received, "filename": target.name, "size": received, "renamed_for_windows": renamed_for_windows, "original_filename": original_filename, "saved_filename": target.name})
         except ValueError as exc:
             self._json({"ok": False, "error": str(exc), "code": "INVALID_NAME"}, 422)
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            # Retain partial bytes, release the lock and close the stalled socket.
+            self.close_connection = True
         except Exception as exc:
             # Keep .svln.part for resume after Wi-Fi/app interruption.
             self._json({"ok": False, "error": str(exc)}, 500)
