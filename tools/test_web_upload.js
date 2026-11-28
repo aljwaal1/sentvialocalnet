@@ -6,7 +6,7 @@ new vm.Script(js); // Parse the complete UI.
 const groupStart=js.indexOf('function relPath('),groupEnd=js.indexOf('function addFolderFiles(');
 const groupCtx={};vm.createContext(groupCtx);vm.runInContext(js.slice(groupStart,groupEnd),groupCtx);
 const selections=[{name:'a.pdf',webkitRelativePath:'Downloads/Books/a.pdf',size:12},{name:'a.pdf',webkitRelativePath:'Documents/a.pdf',size:20},{name:'b.png',webkitRelativePath:'Downloads/b.png',size:8}];
-assert(groupCtx.folderPathsAvailable(selections));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',size:12}]));assert(!groupCtx.folderPathsAvailable([]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/../a.pdf'}]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/b.pdf'}]));assert.equal(JSON.stringify(groupCtx.folderGroups(selections)),JSON.stringify([{name:'Downloads',count:2,size:20},{name:'Documents',count:1,size:20}]));
+assert(groupCtx.findSelectionConflict(selections)===null);assert(groupCtx.findSelectionConflict([selections[0],{name:'A.PDF',webkitRelativePath:'downloads/books/A.PDF'}]));assert(groupCtx.folderPathsAvailable(selections));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',size:12}]));assert(!groupCtx.folderPathsAvailable([]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/../a.pdf'}]));assert(!groupCtx.folderPathsAvailable([{name:'a.pdf',webkitRelativePath:'Downloads/b.pdf'}]));assert.equal(JSON.stringify(groupCtx.folderGroups(selections)),JSON.stringify([{name:'Downloads',count:2,size:20},{name:'Documents',count:1,size:20}]));
 const block=js.slice(js.indexOf('function readChunkBuffer('),js.indexOf('async function sendFiles('));
 let uploaded=[],state={offset:0,completed:false},progress=[],failNext=false;
 class MockXHR {
@@ -51,5 +51,10 @@ function file(size){return {name:'test.pdf',size,slice:(a,b)=>({size:b-a})};}
   assert.equal(uploaded[1].size,4*1024*1024);
   assert.equal(Number(uploaded[1].offset),0);
   assert.equal(state.offset,80*1024*1024);
+  uploaded=[];state={offset:2*1024*1024,completed:false};
+  assert.equal(await ctx.postRaw('',file(10*1024*1024)),true);
+  assert.equal(Number(uploaded[0].offset),2*1024*1024);
+  uploaded=[];state={offset:0,completed:true};
+  assert.equal(await ctx.postRaw('',file(10*1024*1024)),'existing');assert.equal(uploaded.length,0);
   console.log('WEB UPLOAD TESTS OK');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -33,7 +33,7 @@ except Exception:
 
 APP_NAME = "SendViaLocalNet"
 DISPLAY_NAME = "نقل محلي Pro"
-APP_VERSION = "2.1.29"
+APP_VERSION = "2.1.30"
 PORT = 5051
 BUFFER_SIZE = 1024 * 256
 CLIENT_TIMEOUT = 35
@@ -688,8 +688,8 @@ class TransferHandler(BaseHTTPRequestHandler):
             if not completed and part.exists():
                 offset = part.stat().st_size
                 if offset > total:
-                    part.unlink(missing_ok=True)
-                    offset = 0
+                    self._json({"ok": False, "error": "DESTINATION_CONFLICT", "received": offset}, 409)
+                    return
             self._json({
                 "ok": True,
                 "offset": offset,
@@ -785,6 +785,9 @@ class TransferHandler(BaseHTTPRequestHandler):
                     return
                 mode = "ab"
             else:
+                if current and conflict == "skip":
+                    self._json({"ok": False, "error": "RESUME_REQUIRED", "received": current}, 409)
+                    return
                 offset = 0
                 mode = "wb"
 

@@ -107,6 +107,11 @@ with tempfile.TemporaryDirectory() as directory:
             module.downloads_dir = old_downloads
         assert upload('test%20.bin', 10, 0, b'abc')[1]['received'] == 3
         assert status('test%20.bin', 10)['offset'] == 3
+        legacy = req('POST', '/upload', b'abcdefghij', {'X-File-Name': quote('test%20.bin'), 'X-File-Size': '10'})
+        assert legacy[0] == 409 and legacy[1]['error'] == 'RESUME_REQUIRED'
+        assert (root / 'test%20.bin.svln.part').read_bytes() == b'abc'
+        assert req('GET', '/api/resume-status?' + urlencode({'filename':'test%20.bin','size':2}))[0] == 409
+        assert (root / 'test%20.bin.svln.part').read_bytes() == b'abc'
         assert upload('test%20.bin', 10, 7, b'xyz')[0] == 409
         assert upload('test%20.bin', 10, 3, b'defghij')[1]['completed']
         assert (root / 'test%20.bin').read_bytes() == b'abcdefghij'
